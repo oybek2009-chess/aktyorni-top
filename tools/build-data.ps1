@@ -8,7 +8,9 @@ New-Item -ItemType Directory -Force $Cache | Out-Null
 $utf8 = New-Object System.Text.UTF8Encoding $false
 $ActorOcc = 'wd:Q33999 wd:Q10800557 wd:Q10798782 wd:Q2405480'
 $Target = 240   # saralashda olinadigan nomzodlar (filtrdan keyin $Final qoladi)
-$Final = 150
+$Final = 120
+$MinBirth = 1960   # faqat zamonaviy aktyorlar: shu yildan keyin tug'ilgan va hayot bo'lganlar
+$MinLastFilm = 2005   # oxirgi filmi shu yildan keyin chiqqan bo'lishi kerak
 $md5 = [System.Security.Cryptography.MD5]::Create()
 
 function Get-Key([string]$s) {
@@ -165,7 +167,8 @@ SELECT ?p (MAX(?s) AS ?sl) (MIN(YEAR(?b)) AS ?by) WHERE {
   VALUES ?occ { $ActorOcc }
   ?p wdt:P106 ?occ; wdt:P27 wd:Q30; wdt:P18 ?img; wikibase:sitelinks ?s; wdt:P569 ?b.
   FILTER NOT EXISTS { ?p wdt:P106 wd:Q82955 }
-  FILTER(?s >= 60)
+  FILTER(?s >= 40 && YEAR(?b) >= 1960)
+  FILTER NOT EXISTS { ?p wdt:P570 ?dd }
 } GROUP BY ?p ORDER BY DESC(?sl) LIMIT 600
 "@
 Write-Host "  $($hwCand.Count)"
@@ -174,7 +177,8 @@ Write-Host 'Xalqaro nomzodlar...'
 $intCand = Get-Sparql @"
 SELECT ?p (MAX(?s) AS ?sl) (SAMPLE(?c) AS ?country) (MIN(YEAR(?b)) AS ?by) WHERE {
   ?p wdt:P106 wd:Q10800557; wdt:P18 ?img; wikibase:sitelinks ?s; wdt:P27 ?c; wdt:P569 ?b.
-  FILTER(?s >= 35)
+  FILTER(?s >= 30 && YEAR(?b) >= 1960)
+  FILTER NOT EXISTS { ?p wdt:P570 ?dd }
   FILTER NOT EXISTS { ?p wdt:P27 wd:Q30 }
   FILTER NOT EXISTS { ?p wdt:P106 wd:Q82955 }
   FILTER(?c NOT IN (wd:Q265, wd:Q484245))
@@ -238,7 +242,7 @@ function Load-Films($qids) {
 function Pick($cands, [int]$minFilms, [int]$countryCap) {
     $picked = New-Object System.Collections.ArrayList
     $perCountry = @{}
-    $ordered = @($cands | Where-Object { [int]$_.by -ge 1920 } | ForEach-Object {
+    $ordered = @($cands | Where-Object { [int]$_.by -ge $MinBirth } | ForEach-Object {
         [pscustomobject]@{ id = (QidOf $_.p); sl = [int]$_.sl; country = $_.country } })
     $i = 0
     while ($picked.Count -lt $Target -and $i -lt $ordered.Count) {
@@ -423,6 +427,12 @@ function Build-Actor([string]$id, [string]$cat) {
     $films = @($filmsBy[$id])
     $years = @($films | Where-Object { $_.y } | ForEach-Object { [int]$_.y })
     $firstFilm = $null; if ($years.Count) { $firstFilm = ($years | Measure-Object -Minimum).Minimum }
+    # Faqat zamonaviy aktyorlar: hayot, $MinBirth dan keyin tug'ilgan, so'nggi filmi yaqinda chiqqan
+    if ($d.death) { return $null }
+    $lastFilm = $null; if ($years.Count) { $lastFilm = ($years | Measure-Object -Maximum).Maximum }
+    if ($d.birth -match '^(\d{4})') { if ([int]$Matches[1] -lt $MinBirth) { return $null } }
+    elseif (-not $lastFilm -or $lastFilm -lt $MinLastFilm) { return $null }
+    if ($lastFilm -and $lastFilm -lt $MinLastFilm) { return $null }
     $start = $null
     if ($d.start -match '^(\d{4})') { $start = [int]$Matches[1] }
     if ($firstFilm -and (-not $start -or $firstFilm -lt $start)) { $start = $firstFilm }

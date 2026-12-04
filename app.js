@@ -82,7 +82,7 @@
     app.innerHTML = `
       <section class="hero">
         <h1>Aktyorni top! 🎬</h1>
-        <p class="sub">Rasmga qarab aktyorning ismini toping. Har bir o'yin ${ROUND} ta savoldan iborat.</p>
+        <p class="sub">Rasmga qarab zamonaviy aktyorlarning ismini toping. Har bir o'yin ${ROUND} ta savoldan iborat.</p>
       </section>
       <h2>Viktorina</h2>
       <div class="cats">
