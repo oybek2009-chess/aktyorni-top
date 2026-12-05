@@ -28,3 +28,7 @@ Q60827353	img/uz/Q60827353.jpg	Бабкинъ Михаилъ	CC BY-SA 4.0	Бах
 Q609143	img/uz/Q609143.jpg	Nataev	CC BY-SA 3.0	Lola Yuldasheva (23.03.2012).jpg
 Q7531995	img/uz/Q7531995.jpg	Konstantin	CC BY-SA 3.0	Sitora Farmonova (1).jpg
 Q7813273	img/uz/Q7813273.jpg	Nataev	CC BY-SA 4.0	Tohir Soqidov.jpg
+Q5276999	img/uz/Q5276999.jpg	Bakhodirzaripov	CC BY-SA 4.0	Dilnoza Kubayeva.jpg
+Q16372298	img/uz/Q16372298.jpg	Ozoda	CC BY 3.0	Ozoda (Jun 2021).png
+Q130298957	img/uz/Q130298957.jpg	TseriesUZ	CC BY 4.0	Lola Ahmedova.jpg
+Q105062321	img/uz/Q105062321.jpg	Umidbek Zokirov	CC BY-SA 4.0	Ruslan Mirzaev.jpg

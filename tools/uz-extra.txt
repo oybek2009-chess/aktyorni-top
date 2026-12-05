@@ -12,3 +12,6 @@ Q25585065	Ulug'bek Qodirov - kino aktyori
 Q134737183	f	Ilmira Rahimjonova - teatr va kino aktrisasi
 Q117866217	Doniyor Qayumov - kino aktyori
 Q56306932	Akbar Atamuhamedov - aktyor
+Q5276999	Dilnoza Kubayeva - kino va teatr aktrisasi
+Q16372298	Ozoda Nursaidova - xonanda va aktrisa (uzwiki: Oʻzbekistonlik aktrisalar)
+Q130298957	f	Lola Ahmedova - aktrisa va xonanda (1983)

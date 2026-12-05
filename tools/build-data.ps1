@@ -496,7 +496,7 @@ function Build-Actor([string]$id, [string]$cat) {
     if ($d.death) { return $null }
     $lastFilm = $null; if ($years.Count) { $lastFilm = ($years | Measure-Object -Maximum).Maximum }
     if ($d.birth -match '^(\d{4})') { if ([int]$Matches[1] -lt $MinBirth) { return $null } }
-    elseif (-not $lastFilm -or $lastFilm -lt $MinLastFilm) { return $null }
+    elseif (-not $uzForce.Contains($id) -and (-not $lastFilm -or $lastFilm -lt $MinLastFilm)) { return $null }
     if ($lastFilm -and $lastFilm -lt $MinLastFilm -and -not $uzForce.Contains($id)) { return $null }
     $start = $null
     if ($d.start -match '^(\d{4})') { $start = [int]$Matches[1] }
