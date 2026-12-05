@@ -303,6 +303,24 @@
   };
   for (const c of Object.keys(HOME)) Object.assign(L[c], HOME[c]);
 
+  // Muqova (bosh sahifa banneri): pastki 4 ta tugma
+  const COVER = {
+    uz: ['Mashhur aktyorlarni toping', "Ular haqida ma'lumot", "O'zingizni sinab ko'ring", 'Botni boshlang', "Do'stlarga ulashish", "Rasmga qarang va mashhur aktyor hamda aktrisalarni toping"],
+    ru: ['Угадывайте звёзд кино', 'Всё об актёрах', 'Проверьте себя', 'Запустить бота', 'Поделиться с друзьями', 'Смотрите на фото и угадывайте знаменитых актёров и актрис'],
+    en: ['Find famous actors', 'Facts about them', 'Test yourself', 'Start the bot', 'Share with friends', 'Look at the photo and guess famous actors and actresses'],
+    tr: ['Ünlü oyuncuları bulun', 'Onlar hakkında bilgi', 'Kendinizi deneyin', 'Botu başlat', 'Arkadaşlarla paylaş', 'Fotoğrafa bakın, ünlü oyuncuları tahmin edin'],
+    kk: ['Атақты актерлерді табыңыз', 'Олар туралы мәлімет', 'Өзіңізді сынап көріңіз', 'Ботты бастау', 'Достармен бөлісу', 'Суретке қарап, атақты актерлерді табыңыз'],
+    ky: ['Атактуу актёрлорду табыңыз', 'Алар тууралуу маалымат', 'Өзүңүздү сынап көрүңүз', 'Ботту баштоо', 'Досторго бөлүшүү', 'Сүрөткө карап, атактуу актёрлорду табыңыз'],
+    tg: ['Ҳунарпешаҳои машҳурро ёбед', 'Маълумот дар бораи онҳо', 'Худро санҷед', 'Оғози бот', 'Бо дӯстон мубодила', 'Ба акс нигаред ва ҳунарпешаҳои машҳурро ёбед'],
+    de: ['Finde berühmte Stars', 'Fakten über sie', 'Teste dich selbst', 'Bot starten', 'Mit Freunden teilen', 'Schau aufs Foto und errate berühmte Schauspieler'],
+    fr: ['Trouvez les stars', 'Tout sur eux', 'Testez-vous', 'Lancer le bot', 'Partager avec des amis', 'Regardez la photo et devinez les acteurs célèbres'],
+    es: ['Encuentra a las estrellas', 'Datos sobre ellos', 'Ponte a prueba', 'Iniciar el bot', 'Compartir con amigos', 'Mira la foto y adivina actores famosos'],
+  };
+  for (const c of Object.keys(COVER)) {
+    const [c1, c2, c3, c4, c4tg, cvSub] = COVER[c];
+    Object.assign(L[c], { c1, c2, c3, c4, c4tg, cvSub });
+  }
+
   const CODES = Object.keys(L);
   const saved = localStorage.getItem('lang');
   let cur = CODES.includes(saved) ? saved : 'uz';

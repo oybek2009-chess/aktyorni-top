@@ -107,28 +107,134 @@
     trophy: '<svg viewBox="0 0 32 32"><path d="M10 5h12v6a6 6 0 0 1-12 0zM10 8H5v2a5 5 0 0 0 5 5M22 8h5v2a5 5 0 0 1-5 5M16 17v5M11 27h10M13 22h6v5h-6z"/></svg>',
   };
 
+  // ---------- bosh sahifa muqovasi (16:9, kino uslubida) ----------
+  const BOT_URL = 'https://t.me/Aktyorni_top_bot';
+  const SITE_URL = 'https://oybek2009-chess.github.io/aktyorni-top/';
+  const SVG = {
+    silhouette: `<svg class="cv-sil" viewBox="0 0 300 330" aria-hidden="true">
+      <defs>
+        <linearGradient id="silQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c2ff"/><stop offset="1" stop-color="#8b2cff"/></linearGradient>
+        <linearGradient id="silRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57cff"/><stop offset=".6" stop-color="#6a1fd1" stop-opacity=".6"/><stop offset="1" stop-color="#6a1fd1" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g fill="#07040d" stroke="url(#silRim)" stroke-width="2">
+        <path d="M112 200v26c-52 10-84 38-98 104h272c-14-66-46-94-98-104v-26z"/>
+        <ellipse cx="150" cy="150" rx="52" ry="62"/>
+        <path d="M86 116c4-60 26-82 64-84 38 2 60 24 64 84-42-10-86-10-128 0z"/>
+        <path d="M30 122c40-22 200-22 240 0-30 18-210 18-240 0z"/>
+      </g>
+      <path d="M88 108c42-9 82-9 124 0" stroke="#2a1450" stroke-width="7" fill="none"/>
+      <text x="150" y="188" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="82" fill="url(#silQ)">?</text>
+    </svg>`,
+    clapper: `<svg class="cv-clap" viewBox="0 0 220 170" aria-hidden="true">
+      <defs>
+        <pattern id="clapStripe" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="36" height="36" fill="#f4f1fa"/><rect width="18" height="36" fill="#141019"/></pattern>
+      </defs>
+      <rect x="10" y="60" width="200" height="104" rx="8" fill="#121018" stroke="#3a2c5c" stroke-width="2"/>
+      <rect x="10" y="40" width="200" height="22" rx="3" fill="url(#clapStripe)"/>
+      <g transform="rotate(-13 14 40)"><rect x="10" y="14" width="200" height="22" rx="3" fill="url(#clapStripe)"/></g>
+      <circle cx="22" cy="51" r="4.5" fill="#c9c3d6"/><circle cx="22" cy="30" r="4.5" fill="#c9c3d6"/>
+      <path d="M98 88l34 22-34 22z" fill="#b57cff"/>
+    </svg>`,
+    reel: `<svg class="cv-reel" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="reelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1eef7"/><stop offset=".5" stop-color="#8f86a3"/><stop offset="1" stop-color="#dcd6e8"/></linearGradient></defs>
+      <circle cx="100" cy="100" r="94" fill="url(#reelG)"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#5b5270" stroke-width="3"/>
+      <g fill="#0d0a14">${[0, 72, 144, 216, 288].map((d) => `<circle cx="${100 + 48 * Math.cos((d - 90) * Math.PI / 180)}" cy="${100 + 48 * Math.sin((d - 90) * Math.PI / 180)}" r="22"/>`).join('')}</g>
+      <circle cx="100" cy="100" r="14" fill="#5b5270"/><circle cx="100" cy="100" r="6" fill="#0d0a14"/>
+    </svg>`,
+    popcorn: `<svg class="cv-pop" viewBox="0 0 200 220" aria-hidden="true">
+      <defs>
+        <clipPath id="bucket"><path d="M28 92h144l-20 124H48z"/></clipPath>
+        <radialGradient id="kern" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f3dfb6"/><stop offset="1" stop-color="#d7b57a"/></radialGradient>
+      </defs>
+      <g fill="url(#kern)">${[[40, 80, 17], [62, 64, 19], [88, 56, 20], [114, 58, 19], [140, 66, 18], [162, 82, 16], [52, 90, 15], [78, 80, 18], [104, 76, 19], [130, 82, 17], [152, 94, 14], [96, 38, 16], [70, 44, 14], [124, 42, 15]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+      <g clip-path="url(#bucket)">
+        <rect x="0" y="90" width="200" height="130" fill="#f7f3ef"/>
+        ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${22 + i * 32}" y="90" width="16" height="130" fill="#d7263d"/>`).join('')}
+        <rect x="0" y="90" width="200" height="130" fill="url(#kern)" opacity=".08"/>
+      </g>
+      <path d="M24 88h152l-3 12H27z" fill="#e9e4ef"/>
+    </svg>`,
+    crown: `<svg class="cv-crown" viewBox="0 0 120 80" aria-hidden="true">
+      <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e0a92e"/><stop offset="1" stop-color="#9c6a12"/></linearGradient></defs>
+      <path d="M10 66 4 22l28 20L60 8l28 34 28-20-6 44z" fill="url(#gold)"/>
+      <rect x="10" y="62" width="100" height="12" rx="3" fill="url(#gold)"/>
+      <circle cx="4" cy="20" r="5" fill="#ffe9a3"/><circle cx="60" cy="7" r="6" fill="#ffe9a3"/><circle cx="116" cy="20" r="5" fill="#ffe9a3"/>
+      <path d="M60 40l7 9-7 9-7-9z" fill="#8b2cff"/>
+    </svg>`,
+    strip: `<svg class="cv-strip" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 210C260 110 560 300 860 200S1380 110 1640 220" fill="none" stroke="#1a0f2e" stroke-width="78"/>
+      <path d="M-40 210C260 110 560 300 860 200S1380 110 1640 220" fill="none" stroke="#3b1d6e" stroke-width="78" stroke-opacity=".55"/>
+      <path d="M-40 184C260 84 560 274 860 174S1380 84 1640 194" fill="none" stroke="#b57cff" stroke-opacity=".55" stroke-width="10" stroke-dasharray="12 16"/>
+      <path d="M-40 236C260 136 560 326 860 226S1380 136 1640 246" fill="none" stroke="#b57cff" stroke-opacity=".55" stroke-width="10" stroke-dasharray="12 16"/>
+    </svg>`,
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8.5 20.5h7M10 17h4v3.5h-4z"/></svg>',
+    plane: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11.2l6.2 2.3L18 7l-6.9 7.6.3 5.4 3-3.6 3.8 2.8z"/></svg>',
+  };
+
+  // Muqovadagi polaroidlar uchun: eng mashhur aktyorlar va aktrisalar (aralash)
+  function coverStars() {
+    const top = DATA.hollywood.filter((a) => a.img).sort((a, b) => b.sl - a.sl).slice(0, 30);
+    const m = shuffle(top.filter((a) => a.g !== 'f')).slice(0, 4);
+    const f = shuffle(top.filter((a) => a.g === 'f')).slice(0, 4);
+    const out = [];
+    for (let i = 0; i < 4; i++) { if (m[i]) out.push(m[i]); if (f[i]) out.push(f[i]); }
+    return out;
+  }
+
+  function cover() {
+    const stars = coverStars();
+    const pol = (a, i) => `<figure class="pol p${i + 1}"><img src="${esc(a.img)}" alt="" referrerpolicy="no-referrer"></figure>`;
+    const sparks = Array.from({ length: 26 }, () =>
+      `<i style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 5).toFixed(2)}s;--s:${(0.5 + Math.random()).toFixed(2)}"></i>`).join('');
+    const inTg = !!TG;
+    const share = `https://t.me/share/url?url=${encodeURIComponent(BOT_URL)}&text=${encodeURIComponent(t('cvSub'))}`;
+    const lastHref = inTg ? share : BOT_URL;
+    return `
+      <section class="cover" aria-label="Aktyorni top">
+        <div class="cv-glow" aria-hidden="true"></div>
+        <div class="cv-sparks" aria-hidden="true">${sparks}</div>
+        ${SVG.strip}
+        <div class="cv-pols" aria-hidden="true">${stars.map(pol).join('')}</div>
+        ${SVG.silhouette}
+        <span class="cv-q q1" aria-hidden="true">?</span><span class="cv-q q2" aria-hidden="true">?</span><span class="cv-q q3" aria-hidden="true">?</span>
+        ${SVG.clapper}
+        ${SVG.reel}
+        ${SVG.popcorn}
+        <h1 class="cv-logo">
+          ${SVG.crown}
+          <span class="l1" data-t="AKTYÖRNI">AKTYÖRNI</span>
+          <span class="l2"><span data-t="T">T</span><a class="o" href="#/quiz/mix" aria-label="${esc(t('start'))}">${SVG.play}</a><span data-t="P">P</span></span>
+        </h1>
+        <p class="cv-sub">${esc(t('cvSub'))}</p>
+        <nav class="cv-cards">
+          <a class="cv-card" href="#/quiz/hw">${SVG.search}<span>${esc(t('c1'))}</span></a>
+          <a class="cv-card" href="#/list/hw">${SVG.star}<span>${esc(t('c2'))}</span></a>
+          <a class="cv-card" href="#/quiz/mix">${SVG.trophy}<span>${esc(t('c3'))}</span></a>
+          <a class="cv-card cv-bot" href="${esc(lastHref)}" target="_blank" rel="noopener">${SVG.plane}<span>${esc(inTg ? t('c4tg') : t('c4'))}</span><b aria-hidden="true">›</b></a>
+        </nav>
+      </section>`;
+  }
+
+  // Telegram ichida "ulashish" havolasini Telegram'ning o'zi ochadi
+  app.addEventListener('click', (e) => {
+    const a = e.target.closest('.cv-bot');
+    if (a && TG && TG.openTelegramLink) { e.preventDefault(); TG.openTelegramLink(a.href); }
+  });
+
   // ---------- bosh sahifa ----------
   function home() {
     setNav('home');
     setTheme('home');
-    const n = total();
-    const hero = pickFrom(HERO_IDS, DATA.hollywood[0]);
     const mix = pickFrom(MIX_IDS, DATA.uz[0]);
     const all = [...DATA.hollywood, ...DATA.uz, ...DATA.international];
     const famous = shuffle(all.slice().sort((a, b) => b.sl - a.sl).slice(0, 24)).slice(0, 8);
     const topOf = (k) => DATA[CATS[k].key].slice().sort((a, b) => b.sl - a.sl)[0];
     app.innerHTML = `
-      <section class="h-hero">
-        <p class="h-tag caps">${lines(t('tag'))}</p>
-        <h1 class="h-word" aria-label="Aktyorni top">${esc(t('heroWord'))}</h1>
-        <p class="h-word ghost" aria-hidden="true">${esc(t('heroWord'))}</p>
-        ${hero ? `<img class="h-img" src="${esc(hero.img)}" alt="" referrerpolicy="no-referrer">` : ''}
-        <div class="h-cta">
-          <a class="btn" href="#/quiz/mix">${t('start')}</a>
-          <a class="link" href="#/list/hw">${t('browse')}</a>
-        </div>
-        <p class="h-corner caps">${lines(t('corner', { n }))}</p>
-      </section>
+      ${cover()}
 
       <section class="h-cats">
         ${['hw', 'uz', 'int'].map((k) => {
@@ -154,11 +260,6 @@
           ${best.get('mix') ? `<p class="best caps">${t('record')} ${best.get('mix')}/${rounds('mix')}</p>` : ''}
         </div>
         ${mix ? `<img src="${esc(mix.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
-      </section>
-
-      <section class="h-feats">
-        ${[['people', 'f1t', 'f1s'], ['globe', 'f2t', 'f2s'], ['book', 'f3t', 'f3s'], ['trophy', 'f4t', 'f4s']].map(([ic, a, b]) => `
-          <div class="feat">${ICONS[ic]}<div><b>${t(a, { n })}</b><span>${t(b)}</span></div></div>`).join('')}
       </section>
 
       <section class="h-best">
@@ -451,7 +552,7 @@
     document.documentElement.classList.add('in-tg');
     TG.ready();
     TG.expand();
-    try { TG.setHeaderColor('#111111'); TG.setBackgroundColor('#f5f4f2'); } catch (e) {}
+    try { TG.setHeaderColor('#080610'); TG.setBackgroundColor('#080610'); } catch (e) {}
     if (TG.disableVerticalSwipes) TG.disableVerticalSwipes();
     // orqaga: aktyor sahifasidan ro'yxatga, qolganidan bosh sahifaga
     TG.BackButton.onClick(() => {
