@@ -12,6 +12,10 @@ $Final = 120
 # Rasmi yaroqsiz deb qo'lda belgilangan aktyorlar (tools/exclude-photos.txt)
 $ExcludePhotos = @{}
 foreach ($l in [IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'exclude-photos.txt'), [Text.Encoding]::UTF8)) { if ($l -match '^(Q[0-9]+)') { $ExcludePhotos[$Matches[1]] = 1 } }
+# Bir nechta rasmi bor aktyorlar uchun qo'lda tanlangan eng aniq rasm (tools/photo-override.txt: ID <TAB> rasm manzili)
+$PhotoOverride = @{}
+$ovFile = Join-Path $PSScriptRoot 'photo-override.txt'
+if (Test-Path $ovFile) { foreach ($l in [IO.File]::ReadAllLines($ovFile, [Text.Encoding]::UTF8)) { if ($l -match '^(Q[0-9]+)\t(https://\S+)') { $PhotoOverride[$Matches[1]] = $Matches[2] } } }
 $MinBirth = 1960   # faqat zamonaviy aktyorlar: shu yildan keyin tug'ilgan va hayot bo'lganlar
 $MinLastFilm = 2005   # oxirgi filmi shu yildan keyin chiqqan bo'lishi kerak
 $md5 = [System.Security.Cryptography.MD5]::Create()
@@ -115,7 +119,7 @@ SELECT ?p ?f ?fs (MIN(YEAR(?fd)) AS ?y) (SAMPLE(?fe) AS ?tEn) (SAMPLE(?fu) AS ?t
 function Get-Details($qids) {
     $q = @"
 SELECT ?p (SAMPLE(?g) AS ?gender) (SAMPLE(?b) AS ?birth) (MAX(?bpr) AS ?bprec) (SAMPLE(?d) AS ?death) (MAX(?h) AS ?height)
-  (MIN(?ws) AS ?start) (SAMPLE(?img) AS ?image) (SAMPLE(?en) AS ?nameEn) (SAMPLE(?uz) AS ?nameUz) (SAMPLE(?ru) AS ?nameRu)
+  (MIN(?ws) AS ?start) (GROUP_CONCAT(DISTINCT STR(?img); separator="|") AS ?image) (SAMPLE(?en) AS ?nameEn) (SAMPLE(?uz) AS ?nameUz) (SAMPLE(?ru) AS ?nameRu)
   (SAMPLE(?ed) AS ?descEn) (SAMPLE(?ud) AS ?descUz) (SAMPLE(?rd) AS ?descRu) (SAMPLE(?bpn) AS ?birthPlace)
   (GROUP_CONCAT(DISTINCT ?cn; separator=", ") AS ?country)
   (SAMPLE(?ew) AS ?enwiki) (SAMPLE(?uw) AS ?uzwiki) (SAMPLE(?rw) AS ?ruwiki) (SAMPLE(?s) AS ?sl)
@@ -226,6 +230,39 @@ Add-Category 'ru' 'Категория:Актёры Узбекистана' 1
 Add-Category 'ru' 'Категория:Актрисы Узбекистана' 1
 Add-Category 'uz' 'Turkum:Oʻzbekistonlik aktyorlar' 1
 Add-Category 'uz' 'Turkum:Oʻzbekistonlik aktrisalar' 1
+
+# Ishonchli o'zbek manbalari: o'zbek filmlarida o'ynaganlar va internetdan o'rganilgan mashhur aktyorlar ro'yxati
+$uzStrong = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($r in (Get-Sparql @"
+SELECT DISTINCT ?p WHERE { ?f wdt:P495 wd:Q265; wdt:P161 ?p. ?p wdt:P31 wd:Q5. }
+"@)) { $q = QidOf $r.p; [void]$uzSet.Add($q); [void]$uzStrong.Add($q) }
+Write-Host "  o'zbek filmlari aktyorlari: $($uzStrong.Count)"
+
+$researchFile = Join-Path $PSScriptRoot 'uz-actors.txt'
+if (Test-Path $researchFile) {
+    $found = 0
+    foreach ($l in [IO.File]::ReadAllLines($researchFile, [Text.Encoding]::UTF8)) {
+        if ($l -match '^\s*#' -or $l -notmatch '\|') { continue }
+        $p = @($l -split '\|' | ForEach-Object { $_.Trim() })
+        $hit = $null
+        foreach ($try in @(@('uz', $p[0]), @('ru', $p[1]), @('en', $p[0]))) {
+            if ($hit -or -not $try[1] -or $try[1] -eq '-') { continue }
+            $url = "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&limit=7&language=$($try[0])&uselang=$($try[0])&search=" + (Enc $try[1])
+            $out = Join-Path $Cache ("wds-" + (Get-Key $url) + ".json")
+            $j = $null
+            for ($t = 1; $t -le 4 -and -not $j; $t++) {
+                if (-not (Test-Path $out)) { Start-Sleep -Milliseconds 1500; & curl.exe -s --max-time 30 -A $UA -o $out $url }
+                try { $j = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json } catch { Remove-Item $out -ErrorAction SilentlyContinue; Start-Sleep -Seconds (5 * $t) }
+            }
+            if (-not $j) { continue }
+            foreach ($s in @($j.search)) { if ("$($s.description)" -match 'akt[yi]?or|aktrisa|актёр|актер|актриса|actor|actress|xonanda|певец|певица|singer') { $hit = $s.id; break } }
+        }
+        if ($hit) { [void]$uzSet.Add($hit); [void]$uzStrong.Add($hit); $found++ }
+        else { Write-Host "  topilmadi: $($p[0])" }
+    }
+    Write-Host "  o'rganilgan ro'yxatdan topildi: $found"
+}
+foreach ($q in $uzStrong) { [void]$uzWeak.Remove($q) }
 foreach ($c in 'Категория:Народные артисты Узбекистана', 'Категория:Заслуженные артисты Узбекистана',
                'Категория:Народные артисты Узбекской ССР', 'Категория:Заслуженные артисты Узбекской ССР') { Add-Category 'ru' $c 0 -Weak }
 foreach ($c in 'Turkum:Oʻzbekiston xalq artistlari', 'Turkum:Oʻzbekistonda xizmat koʻrsatgan artistlar') { Add-Category 'uz' $c 0 -Weak }
@@ -394,17 +431,25 @@ function Build-Actor([string]$id, [string]$cat) {
     $flags = $occFlags[$id]
     if ($flags -and $flags.adult -eq '1') { return $null }
     if ($ExcludePhotos.ContainsKey($id)) { return $null }
-    if (-not (Test-IsActor $d $cat ($uzWeak.Contains($id)) ($flags -and $flags.act -eq '1'))) { return $null }
+    # O'zbek filmlarida rol o'ynagan (yoki o'rganilgan ro'yxatdagi) qo'shiqchi-aktyorlar ham qabul qilinadi, sportchilar emas
+    $strongUz = ($cat -eq 'uz' -and $uzStrong.Contains($id) -and "$($d.descRu) $($d.descEn)" -notmatch 'бодибилд|спортсмен|bodybuild|athlete|продюсер|режиссёр|director')
+    if (-not $strongUz -and -not (Test-IsActor $d $cat ($uzWeak.Contains($id)) ($flags -and $flags.act -eq '1'))) { return $null }
     $img = $null
-    if ($d.image) { $img = Get-CommonsThumb $d.image }
+    $commons = @("$($d.image)" -split '\|' | Where-Object { $_ } | Sort-Object)
+    if ($PhotoOverride.ContainsKey($id)) { $img = $PhotoOverride[$id] }
+    elseif ($commons.Count) { $img = Get-CommonsThumb $commons[0] }
     elseif ($wikiImg.ContainsKey($id)) { $img = $wikiImg[$id] }
     if (-not $img) { return $null }
 
     if ($cat -eq 'uz') {
         # Faqat taniqli o'zimizning aktyorlar: o'zbekcha Vikipediya maqolasi bor, kamida 2 tilda maqolasi bor,
         # boshqa davlat (Rossiya, AQSh, Koreya...) fuqarosi emas, tavsifida vafot sanasi yo'q
-        if (-not $d.uzwiki -or [int]$d.sl -lt 2) { return $null }
-        if ($d.country -notmatch 'O.zbek' -or $d.country -match 'Rossiya|Amerika|Koreya|Qozog|Ukraina|Isroil|Germaniya|Turkiya') { return $null }
+        if (-not $uzStrong.Contains($id) -and (-not $d.uzwiki -or [int]$d.sl -lt 2)) { return $null }
+        $foreign = $d.country -match 'Rossiya|Amerika|Koreya|Qozog|Ukraina|Isroil|Germaniya|Turkiya'
+        if ($uzStrong.Contains($id)) {
+            # boshqa davlat bilan birga O'zbekiston ham ko'rsatilgan bo'lsa qoladi (masalan Farhod Mahmudov)
+            if ($foreign -and $d.country -notmatch 'O.zbek') { return $null }
+        } elseif ($d.country -notmatch 'O.zbek' -or $foreign) { return $null }
         if ($d.descUz -match '—\s*\d{4}-yil') { return $null }
         # "xalq artisti" toifasidan kelganlar O'zbekistonga bog'liq bo'lishi shart
         if ($uzWeak.Contains($id) -and "$($d.country) $($d.descRu) $($d.descEn) $($d.descUz)" -notmatch 'O.zbek|узбек|uzbek') { return $null }
@@ -423,7 +468,7 @@ function Build-Actor([string]$id, [string]$cat) {
         }
         $name = $parts -join ' '
         # bitta so'zli nom faqat taxallus (Vikipediya sarlavhasi ham shunday) bo'lsa qoladi
-        if ($parts.Count -lt 2 -and $d.uzwiki -ne $name) { return $null }
+        if ($parts.Count -lt 2 -and $d.uzwiki -ne $name -and -not $uzStrong.Contains($id)) { return $null }
     } else {
         $name = $d.nameEn; if (-not $name) { $name = $d.enwiki }; if (-not $name) { $name = $d.nameUz }
     }
@@ -485,6 +530,13 @@ $out = [ordered]@{ hollywood = @(); international = @(); uz = @() }
 $out.hollywood = @($hwIds | ForEach-Object { Build-Actor $_ 'hw' } | Where-Object { $_ } | Select-Object -First $Final)
 $out.international = @($intIds | ForEach-Object { Build-Actor $_ 'int' } | Where-Object { $_ } | Select-Object -First $Final)
 $out.uz = @($uzIds | ForEach-Object { Build-Actor $_ 'uz' } | Where-Object { $_ } | Sort-Object { $_.sl } -Descending)
+# Tashxis: ishonchli manbadan kelib, ro'yxatga kirmagan o'zbek aktyorlari va sababi
+$diag = foreach ($q in $uzStrong) {
+    if ($out.uz | Where-Object { $_.id -eq $q }) { continue }
+    $d = $details[$q]; if (-not $d) { "$q`tbatafsil ma'lumot yo'q"; continue }
+    "$q`t$($d.nameUz)`trasm=$([bool]$d.image)/$($wikiImg.ContainsKey($q))`ttug=$($d.birth)`tvafot=$($d.death)`tfilm=$(@($filmsBy[$q]).Count)`tjins=$($d.gender -replace '.*/','')`t$($d.country)`t$($d.descRu)"
+}
+[IO.File]::WriteAllLines((Join-Path $Cache 'uz-diag.txt'), [string[]]@($diag), $utf8)
 
 Write-Host "Natija: hollywood=$($out.hollywood.Count) xalqaro=$($out.international.Count) uzbek=$($out.uz.Count)"
 $json = $out | ConvertTo-Json -Depth 6 -Compress

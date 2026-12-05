@@ -1,0 +1,34 @@
+# Mashhur zamonaviy o'zbek film va seriallaridagi aktyorlar (internetdan o'rganilgan: Afisha.uz, Daryo, Zamin, Vikipediya).
+# Format: Lotincha ism | Ruscha yozilishi | jinsi | mashhur ishlari
+# build-data.ps1 har bir ismni Wikidata'dan qidiradi; rasmi bor bo'lsa ro'yxatga qo'shiladi.
+Alisher Uzoqov | Алишер Узаков | m | Janob hech kim, Uylanish, Tutash taqdirlar
+Bobur Yo'ldoshev | Бобур Юлдашев | m | Kechikkan hayot, Dada, Qo'rg'oshin
+Ulug'bek Qodirov | Улугбек Кадыров | m | Shabbona, Baron, O'g'rigina kelin
+Dilnoza Kubayeva | Дилноза Кубаева | f | Kelgindi kelin, Telba, Baron 2
+Tohir Saidov | Тахир Саидов | m | Shaytanat, Sug'diyona, 18-kvadrat
+Umid Irgashev | Умид Иргашев | m | Oqpadar, Istanbullik milliarder, Ishq o'yinlari
+Ra'no Shodiyeva | Рано Шодиева | f | Shaytanat, Vatan, Maktub
+Asal Shodiyeva | Асал Шодиева | f | Janob hech kim, Uyga qaytish
+Zarina Nizomiddinova | Зарина Низомиддинова | f | Merosxo'r, Nuqson 2, Yondiradi kuydiradi
+Nigora Karimboyeva | Нигора Каримбаева | f | Chashma, Sardor 2, Qo'rg'oshin
+Sitora Farmonova | Ситора Фармонова | f | Xavfli burilish, Akam bo'ydoq
+Farhod Mahmudov | Фарход Махмудов | m | Baron
+Javohir Zokirov | Жавохир Закиров | m | Baron
+Adiz Rajabov | Адиз Раджабов | m | Qalb ko'zi, Sarvqomat dilbarim, Nahotki sen
+Lola Eltoyeva | Лола Элтоева | f | Kelgindi kuyov, Janob hech kim
+Madina Mumtoz | Мадина Мумтоз | f | Janob hech kim
+Yulduz Rajabova | Юлдуз Раджабова | f | Mendirman Jaloliddin
+Gavhar Sharipova | Гавхар Шарипова | f | Opa-singillar
+Behzod Mirzayev | Бехзод Мирзаев | m | Opa-singillar
+Feruza Sabitova | Феруза Сабитова | f | Opa-singillar
+Nargiza Ro'ziboyeva | Наргиза Рузибаева | f | Opa-singillar, Meros yoxud Zurriyot-2
+Ja'far Mo'minov | Джафар Муминов | m | Tutash taqdirlar
+Feruz Burxonov | Феруз Бурханов | m | Tutash taqdirlar
+Yulduz Hamidova | Юлдуз Хамидова | f | Tutash taqdirlar
+Mirjamol Abduqodirov | Мирджамол Абдукадыров | m | Panoh
+Aysenam Yusupova | Айсенам Юсупова | f | O'zbek qizi
+Shodiya Abduqodirova | Шодия Абдукадырова | f | Sudya
+Shaxzoda Matchanova | Шахзода Матчанова | f | o'zbek filmlari
+Yigitali Mamajonov | Йигитали Мамаджанов | m | o'zbek filmlari
+Bekzod Todjiyev | Бекзод Таджиев | m | o'zbek filmlari
+Rayhon G'aniyeva | Райхон Ганиева | f | o'zbek filmlari

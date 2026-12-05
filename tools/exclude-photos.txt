@@ -2,7 +2,6 @@
 # Har qatorda: Wikidata ID, keyin izoh. Bu ro'yxatdagilar ilovaga kiritilmaydi.
 Q25585065	Ulugbek Qodirov - uzoqdan, yuzi kichik
 Q5276999	Dilnoza Kubayeva - to'liq bo'y, yuzi kichik
-Q16283676	Otabek Mahkamov - yuzi kichik
 Q68179713	Feruza Normatova - serial afishasi, rasmda 3 kishi
 Q44077	Jessica Alba - yon tomondan, kichik
 Q188955	Matthew McConaughey - uzoqdan
@@ -13,3 +12,4 @@ Q34076	Nathalia Dill - qorong'i, yon tomondan
 Q485557	Rani Mukerji - to'liq bo'y
 Q298551	Tony Jaa - harakatdagi rasm, yuzi kichik
 Q232052	Asia Argento - to'liq bo'y
+Q105062321	Ruslan Mirzayev - to'liq bo'y, yuzi kichik
