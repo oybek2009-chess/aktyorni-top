@@ -16,7 +16,7 @@
       native: "O'zbekcha", locale: null,
       months: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
       date: ({ y, m, d, M }) => `${y}-yil ${d}-${M[m - 1]}`, year: ({ y }) => `${y}-yil`,
-      navHome: 'Bosh sahifa', navList: 'Aktyorlar', lang: 'Til',
+      navHome: 'Bosh sahifa', navList: 'Aktyorlar', lang: 'Til', install: "O'rnatish", iosHint: "iPhone'da: pastdagi «Ulashish» tugmasini bosing, so'ng «Uy ekraniga qo'shish»ni tanlang.",
       foot: "Ma'lumotlar va rasmlar: Wikidata, Vikipediya va Wikimedia Commons",
       cat_hw: ['Hollywood', 'Amerika kinosi yulduzlari'], cat_uz: ["O'zbek aktyorlari", "O'zimizning sevimli aktyorlar"],
       cat_int: ['Xalqaro', 'Dunyoning turli mamlakatlaridan'], cat_mix: ['Aralash', 'Hammasi bitta viktorinada'],
@@ -40,7 +40,7 @@
     },
     ru: {
       native: 'Русский', locale: 'ru-RU',
-      navHome: 'Главная', navList: 'Актёры', lang: 'Язык',
+      navHome: 'Главная', navList: 'Актёры', lang: 'Язык', install: "Установить", iosHint: "На iPhone: нажмите «Поделиться» внизу и выберите «На экран «Домой»».",
       foot: 'Данные и фото: Wikidata, Википедия и Wikimedia Commons',
       cat_hw: ['Голливуд', 'Звёзды американского кино'], cat_uz: ['Узбекские актёры', 'Любимые звёзды Узбекистана'],
       cat_int: ['Мировые звёзды', 'Из разных стран мира'], cat_mix: ['Вперемешку', 'Все в одной викторине'],
@@ -64,7 +64,7 @@
     },
     en: {
       native: 'English', locale: 'en-US',
-      navHome: 'Home', navList: 'Actors', lang: 'Language',
+      navHome: 'Home', navList: 'Actors', lang: 'Language', install: "Install", iosHint: "On iPhone: tap the Share button, then choose “Add to Home Screen”.",
       foot: 'Data and photos: Wikidata, Wikipedia and Wikimedia Commons',
       cat_hw: ['Hollywood', 'Stars of American cinema'], cat_uz: ['Uzbek actors', 'Beloved stars of Uzbekistan'],
       cat_int: ['International', 'From countries around the world'], cat_mix: ['Mixed', 'Everything in one quiz'],
@@ -88,7 +88,7 @@
     },
     tr: {
       native: 'Türkçe', locale: 'tr-TR',
-      navHome: 'Ana sayfa', navList: 'Oyuncular', lang: 'Dil',
+      navHome: 'Ana sayfa', navList: 'Oyuncular', lang: 'Dil', install: "Yükle", iosHint: "iPhone'da: Paylaş düğmesine dokunun, ardından «Ana Ekrana Ekle»yi seçin.",
       foot: 'Veriler ve fotoğraflar: Wikidata, Vikipedi ve Wikimedia Commons',
       cat_hw: ['Hollywood', 'Amerikan sinemasının yıldızları'], cat_uz: ['Özbek oyuncular', 'Özbekistan’ın sevilen yıldızları'],
       cat_int: ['Uluslararası', 'Dünyanın dört bir yanından'], cat_mix: ['Karışık', 'Hepsi tek bir yarışmada'],
@@ -112,7 +112,7 @@
     },
     kk: {
       native: 'Қазақша', locale: 'kk-KZ',
-      navHome: 'Басты бет', navList: 'Актерлер', lang: 'Тіл',
+      navHome: 'Басты бет', navList: 'Актерлер', lang: 'Тіл', install: "Орнату", iosHint: "iPhone-да: «Бөлісу» батырмасын басып, «Басты экранға қосу» тармағын таңдаңыз.",
       foot: 'Деректер мен суреттер: Wikidata, Уикипедия және Wikimedia Commons',
       cat_hw: ['Голливуд', 'Америка киносының жұлдыздары'], cat_uz: ['Өзбек актерлері', 'Өзбекстанның сүйікті жұлдыздары'],
       cat_int: ['Халықаралық', 'Әлемнің түрлі елдерінен'], cat_mix: ['Аралас', 'Бәрі бір викторинада'],
@@ -136,7 +136,7 @@
     },
     ky: {
       native: 'Кыргызча', locale: 'ky-KG',
-      navHome: 'Башкы бет', navList: 'Актёрлор', lang: 'Тил',
+      navHome: 'Башкы бет', navList: 'Актёрлор', lang: 'Тил', install: "Орнотуу", iosHint: "iPhone'до: «Бөлүшүү» баскычын басып, «Башкы экранга кошуу» дегенди тандаңыз.",
       foot: 'Маалыматтар жана сүрөттөр: Wikidata, Википедия жана Wikimedia Commons',
       cat_hw: ['Голливуд', 'Америка киносунун жылдыздары'], cat_uz: ['Өзбек актёрлору', 'Өзбекстандын сүйүктүү жылдыздары'],
       cat_int: ['Эл аралык', 'Дүйнөнүн ар кайсы өлкөлөрүнөн'], cat_mix: ['Аралаш', 'Баары бир викторинада'],
@@ -162,7 +162,7 @@
       native: 'Тоҷикӣ', locale: null,
       months: ['январ', 'феврал', 'март', 'апрел', 'май', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'],
       date: ({ y, m, d, M }) => `${d} ${M[m - 1]}и ${y}`, year: ({ y }) => `соли ${y}`,
-      navHome: 'Саҳифаи асосӣ', navList: 'Ҳунарпешаҳо', lang: 'Забон',
+      navHome: 'Саҳифаи асосӣ', navList: 'Ҳунарпешаҳо', lang: 'Забон', install: "Насб кардан", iosHint: "Дар iPhone: тугмаи «Мубодила»-ро пахш карда, «Ба экрани асосӣ илова кардан»-ро интихоб кунед.",
       foot: 'Маълумот ва аксҳо: Wikidata, Википедия ва Wikimedia Commons',
       cat_hw: ['Ҳолливуд', 'Ситораҳои синамои Амрико'], cat_uz: ['Ҳунарпешаҳои ӯзбек', 'Ситораҳои маҳбуби Ӯзбекистон'],
       cat_int: ['Байналмилалӣ', 'Аз кишварҳои гуногуни ҷаҳон'], cat_mix: ['Омехта', 'Ҳама дар як викторина'],
@@ -186,7 +186,7 @@
     },
     de: {
       native: 'Deutsch', locale: 'de-DE',
-      navHome: 'Startseite', navList: 'Schauspieler', lang: 'Sprache',
+      navHome: 'Startseite', navList: 'Schauspieler', lang: 'Sprache', install: "Installieren", iosHint: "Auf dem iPhone: Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“.",
       foot: 'Daten und Fotos: Wikidata, Wikipedia und Wikimedia Commons',
       cat_hw: ['Hollywood', 'Stars des amerikanischen Kinos'], cat_uz: ['Usbekische Schauspieler', 'Beliebte Stars aus Usbekistan'],
       cat_int: ['International', 'Aus Ländern der ganzen Welt'], cat_mix: ['Gemischt', 'Alles in einem Quiz'],
@@ -210,7 +210,7 @@
     },
     fr: {
       native: 'Français', locale: 'fr-FR',
-      navHome: 'Accueil', navList: 'Acteurs', lang: 'Langue',
+      navHome: 'Accueil', navList: 'Acteurs', lang: 'Langue', install: "Installer", iosHint: "Sur iPhone : touchez « Partager », puis « Sur l’écran d’accueil ».",
       foot: 'Données et photos : Wikidata, Wikipédia et Wikimedia Commons',
       cat_hw: ['Hollywood', 'Les stars du cinéma américain'], cat_uz: ['Acteurs ouzbeks', 'Les stars préférées d’Ouzbékistan'],
       cat_int: ['International', 'Des quatre coins du monde'], cat_mix: ['Mélange', 'Tout dans un seul quiz'],
@@ -234,7 +234,7 @@
     },
     es: {
       native: 'Español', locale: 'es-ES',
-      navHome: 'Inicio', navList: 'Actores', lang: 'Idioma',
+      navHome: 'Inicio', navList: 'Actores', lang: 'Idioma', install: "Instalar", iosHint: "En iPhone: toca «Compartir» y elige «Añadir a pantalla de inicio».",
       foot: 'Datos y fotos: Wikidata, Wikipedia y Wikimedia Commons',
       cat_hw: ['Hollywood', 'Estrellas del cine estadounidense'], cat_uz: ['Actores uzbekos', 'Estrellas queridas de Uzbekistán'],
       cat_int: ['Internacional', 'De todos los rincones del mundo'], cat_mix: ['Mezclado', 'Todo en un solo quiz'],
