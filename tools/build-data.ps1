@@ -272,6 +272,10 @@ $uzForce = New-Object 'System.Collections.Generic.HashSet[string]'
 $uzGender = @{}   # Wikidata'da jinsi yozilmaganlar uchun (uz-extra.txt: ID <TAB> m|f <TAB> izoh)
 $extraFile = Join-Path $PSScriptRoot 'uz-extra.txt'
 if (Test-Path $extraFile) { foreach ($l in Get-Content $extraFile -Encoding UTF8) { if ($l -match '^(Q[0-9]+)(\t([mf])\t)?') { if ($Matches[3]) { $uzGender[$Matches[1]] = $Matches[3] }; [void]$uzForce.Add($Matches[1]); [void]$uzSet.Add($Matches[1]); [void]$uzStrong.Add($Matches[1]) } } }
+# Foydalanuvchining "TOP o'zbek aktyorlari" ro'yxati (uz-top.txt) — afsonaviy aktyorlar ham kiradi: yosh/hayotlik chegarasi qo'llanmaydi
+$uzLegend = New-Object 'System.Collections.Generic.HashSet[string]'
+$topFile = Join-Path $PSScriptRoot 'uz-top.txt'
+if (Test-Path $topFile) { foreach ($l in Get-Content $topFile -Encoding UTF8) { if ($l -match '^(Q[0-9]+)(\t([mf])\t)?') { if ($Matches[3]) { $uzGender[$Matches[1]] = $Matches[3] }; [void]$uzLegend.Add($Matches[1]); [void]$uzForce.Add($Matches[1]); [void]$uzSet.Add($Matches[1]); [void]$uzStrong.Add($Matches[1]) } } }
 foreach ($q in $uzStrong) { [void]$uzWeak.Remove($q) }
 foreach ($c in 'Категория:Народные артисты Узбекистана', 'Категория:Заслуженные артисты Узбекистана',
                'Категория:Народные артисты Узбекской ССР', 'Категория:Заслуженные артисты Узбекской ССР') { Add-Category 'ru' $c 0 -Weak }
@@ -458,9 +462,9 @@ function Build-Actor([string]$id, [string]$cat) {
         $foreign = $d.country -match 'Rossiya|Amerika|Koreya|Qozog|Ukraina|Isroil|Germaniya|Turkiya'
         if ($uzStrong.Contains($id)) {
             # boshqa davlat bilan birga O'zbekiston ham ko'rsatilgan bo'lsa qoladi (masalan Farhod Mahmudov)
-            if ($foreign -and $d.country -notmatch 'O.zbek') { return $null }
+            if ($foreign -and $d.country -notmatch 'O.zbek' -and -not $uzLegend.Contains($id)) { return $null }
         } elseif ($d.country -notmatch 'O.zbek' -or $foreign) { return $null }
-        if ($d.descUz -match '—\s*\d{4}-yil') { return $null }
+        if ($d.descUz -match '—\s*\d{4}-yil' -and -not $uzLegend.Contains($id)) { return $null }
         # "xalq artisti" toifasidan kelganlar O'zbekistonga bog'liq bo'lishi shart
         if ($uzWeak.Contains($id) -and "$($d.country) $($d.descRu) $($d.descEn) $($d.descUz)" -notmatch 'O.zbek|узбек|uzbek') { return $null }
         $uzParts = @(Split-Name $d.nameUz)
@@ -493,9 +497,11 @@ function Build-Actor([string]$id, [string]$cat) {
     $years = @($films | Where-Object { $_.y } | ForEach-Object { [int]$_.y })
     $firstFilm = $null; if ($years.Count) { $firstFilm = ($years | Measure-Object -Minimum).Minimum }
     # Faqat zamonaviy aktyorlar: hayot, $MinBirth dan keyin tug'ilgan, so'nggi filmi yaqinda chiqqan
-    if ($d.death) { return $null }
+    $legend = $uzLegend.Contains($id)
+    if ($d.death -and -not $legend) { return $null }
     $lastFilm = $null; if ($years.Count) { $lastFilm = ($years | Measure-Object -Maximum).Maximum }
-    if ($d.birth -match '^(\d{4})') { if ([int]$Matches[1] -lt $MinBirth) { return $null } }
+    if ($legend) { }
+    elseif ($d.birth -match '^(\d{4})') { if ([int]$Matches[1] -lt $MinBirth) { return $null } }
     elseif (-not $uzForce.Contains($id) -and (-not $lastFilm -or $lastFilm -lt $MinLastFilm)) { return $null }
     if ($lastFilm -and $lastFilm -lt $MinLastFilm -and -not $uzForce.Contains($id)) { return $null }
     $start = $null

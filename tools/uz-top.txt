@@ -1,0 +1,3 @@
+# Foydalanuvchi tanlagan TOP o'zbek aktyorlari: yosh/hayotlik chegarasi qo'llanmaydi. ID <TAB> [m|f <TAB>] izoh
+Q4387203	Murod Rajabov (1949-2023) - kino va teatr aktyori
+Q4099944	Shukur Burhonov (1910-1987) - xalq artisti

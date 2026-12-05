@@ -32,3 +32,5 @@ Q5276999	img/uz/Q5276999.jpg	Bakhodirzaripov	CC BY-SA 4.0	Dilnoza Kubayeva.jpg
 Q16372298	img/uz/Q16372298.jpg	Ozoda	CC BY 3.0	Ozoda (Jun 2021).png
 Q130298957	img/uz/Q130298957.jpg	TseriesUZ	CC BY 4.0	Lola Ahmedova.jpg
 Q105062321	img/uz/Q105062321.jpg	Umidbek Zokirov	CC BY-SA 4.0	Ruslan Mirzaev.jpg
+Q4387203	img/uz/Q4387203.jpg	kino-teatr.ru	CC BY-SA 4.0	Murod Rajabov.jpg
+Q4099944	img/uz/Q4099944.jpg	Published by the Embassy of the Union of Soviet Socialist Republics to the United States of America - uncredited photographer	Public domain	Shukur Burkhanov - Soviet Life, August 1983.jpg
