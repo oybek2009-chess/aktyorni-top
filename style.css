@@ -157,3 +157,114 @@ h2 { font-size: 1.25rem; margin: 28px 0 12px; }
   .options { grid-template-columns: 1fr; }
   .topbar nav a { margin-left: 12px; }
 }
+
+/* =================== Bo'limlar uslubi =================== */
+body { transition: background-color .3s, color .3s; }
+.topbar, .card, .opt, .tab, .search { transition: background-color .3s, border-color .3s, color .3s; }
+
+.banner {
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  padding: 28px 26px; margin-bottom: 18px; display: flex; align-items: center; gap: 18px;
+}
+.banner h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.05; }
+.banner p { margin: 6px 0 0; opacity: .85; }
+.banner.small { padding: 12px 18px; margin-bottom: 12px; }
+.banner.small h1 { font-size: 1.35rem; }
+.banner.small .stars { font-size: .7rem; margin-bottom: 2px; }
+.b-text { position: relative; z-index: 1; }
+
+/* ---------- Hollywood: qora, oltin, qizil gilam ---------- */
+body[data-theme="hw"] {
+  --bg: #0b0b0e; --card: #17171c; --text: #f4efe4; --muted: #a59f92; --line: #2c2b33;
+  --accent: #d4af37; --accent-soft: rgba(212, 175, 55, .14);
+  --ok-soft: rgba(24, 160, 88, .16); --bad-soft: rgba(217, 58, 58, .16);
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, .16), transparent 70%), #0b0b0e;
+}
+body[data-theme="hw"] .topbar { background: #0b0b0e; border-bottom-color: rgba(212, 175, 55, .35); }
+body[data-theme="hw"] .logo, body[data-theme="hw"] h1, body[data-theme="hw"] h2,
+body[data-theme="hw"] .info h3 { font-family: "Playfair Display", Georgia, serif; }
+body[data-theme="hw"] .btn, body[data-theme="hw"] .tab.active { color: #15120a; }
+body[data-theme="hw"] .bar i { background: linear-gradient(90deg, #a8852a, #f1d77a); }
+body[data-theme="hw"] .person:hover, body[data-theme="hw"] .opt:hover:not(:disabled) { box-shadow: 0 0 0 1px var(--accent), 0 6px 24px rgba(212, 175, 55, .18); }
+body[data-theme="hw"] .photo { box-shadow: 0 0 0 1px rgba(212, 175, 55, .4), 0 20px 50px rgba(0, 0, 0, .6); }
+.b-hw {
+  color: #f6e7b0; text-align: center; justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgba(255, 230, 150, .22), transparent 70%),
+    linear-gradient(180deg, #1a1408, #0b0b0e 85%);
+  border: 1px solid rgba(212, 175, 55, .45);
+}
+.b-hw h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; letter-spacing: .02em;
+  background: linear-gradient(180deg, #fff3c4, #d4af37 60%, #a8852a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.b-hw .stars { color: #d4af37; letter-spacing: .5em; font-size: .85rem; margin-bottom: 6px; }
+.b-hw::after { /* qizil gilam */
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 46%; height: 6px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #b3122a 15%, #d11a36 50%, #b3122a 85%, transparent); border-radius: 6px 6px 0 0;
+}
+
+/* ---------- O'zbek: Samarqand ko'ki, atlas naqshi ---------- */
+body[data-theme="uz"] {
+  --bg: #fbf6ec; --card: #fffdf8; --text: #2b1d0e; --muted: #7a6a55; --line: #eadfcb;
+  --accent: #0e6e8c; --accent-soft: #e0f0f4;
+  background-color: #fbf6ec;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%230e6e8c' stroke-opacity='.08' stroke-width='1.5'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+body[data-theme="uz"] .logo, body[data-theme="uz"] h1, body[data-theme="uz"] h2,
+body[data-theme="uz"] .info h3 { font-family: "Philosopher", Georgia, serif; }
+body[data-theme="uz"] .topbar { border-bottom: 4px solid transparent; border-image: repeating-linear-gradient(90deg, #c2185b 0 18px, #f9a825 18px 28px, #0e6e8c 28px 46px, #2e7d32 46px 56px, #6a1b9a 56px 74px) 4; }
+body[data-theme="uz"] .bar i { background: linear-gradient(90deg, #0e6e8c, #2aa5c4); }
+body[data-theme="uz"] .photo { border: 4px solid #fffdf8; box-shadow: 0 0 0 2px #0e6e8c, 0 14px 34px rgba(14, 110, 140, .25); }
+body[data-theme="uz"] .person { border-color: #e2d3b6; }
+.b-uz {
+  color: #fffaf0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.6'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #0b4f6c, #0e6e8c 55%, #1a8fa8);
+  padding-bottom: 34px;
+}
+.b-uz.small { padding-bottom: 22px; }
+.b-uz h1 { font-family: "Philosopher", Georgia, serif; }
+.b-uz::after { /* atlas (ikat) chizig'i */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+  background: repeating-linear-gradient(90deg, #c2185b 0 18px, #f9a825 18px 28px, #fffaf0 28px 32px, #2e7d32 32px 42px, #6a1b9a 42px 60px);
+  -webkit-mask: linear-gradient(180deg, #000 55%, transparent); mask: linear-gradient(180deg, #000 55%, transparent);
+}
+.b-uz.small::after { height: 8px; }
+
+/* ---------- Xalqaro: globus, xarita to'ri ---------- */
+body[data-theme="int"] {
+  --bg: #eef4fa; --card: #ffffff; --text: #0f2537; --muted: #5b7186; --line: #d4e1ec;
+  --accent: #1565c0; --accent-soft: #e3eefb;
+  background-color: #eef4fa;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(21, 101, 192, .06) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(21, 101, 192, .06) 0 1px, transparent 1px 56px);
+}
+body[data-theme="int"] .logo, body[data-theme="int"] h1, body[data-theme="int"] h2,
+body[data-theme="int"] .info h3 { font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; }
+body[data-theme="int"] .bar i { background: linear-gradient(90deg, #1565c0, #00a6a6); }
+body[data-theme="int"] .photo { box-shadow: 0 14px 34px rgba(21, 101, 192, .22); }
+.b-int { color: #fff; background: linear-gradient(120deg, #0d47a1, #1565c0 50%, #00897b); }
+.b-int h1 { font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; }
+.b-int .globe { width: 64px; height: 64px; flex: none; color: rgba(255, 255, 255, .85); animation: spin 24s linear infinite; }
+.b-int.small .globe { width: 34px; height: 34px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Bosh sahifadagi bo'lim kartalari ---------- */
+.cat-hw { background: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, .25), transparent 70%), #121216; color: #f4efe4; border-color: #3a3220; }
+.cat-hw b { font-family: "Playfair Display", Georgia, serif; color: #e9c75a; font-size: 1.25rem; }
+.cat-hw span { color: #b9b2a2; }
+.cat-hw .best { background: rgba(212, 175, 55, .18); color: #e9c75a; }
+.cat-uz { background: linear-gradient(135deg, #0b4f6c, #0e6e8c); color: #fffaf0; border: 0; position: relative; overflow: hidden; padding-bottom: 28px; }
+.cat-uz::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: repeating-linear-gradient(90deg, #c2185b 0 14px, #f9a825 14px 22px, #fffaf0 22px 25px, #2e7d32 25px 33px, #6a1b9a 33px 46px); }
+.cat-uz b { font-family: "Philosopher", Georgia, serif; font-size: 1.25rem; }
+.cat-uz span { color: #d6ecf2; }
+.cat-uz .best { background: rgba(255, 255, 255, .18); color: #fff; }
+.cat-int { background: linear-gradient(120deg, #0d47a1, #1565c0 55%, #00897b); color: #fff; border: 0; }
+.cat-int b { font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; }
+.cat-int span { color: #d5e6fb; }
+.cat-int .best { background: rgba(255, 255, 255, .18); color: #fff; }
+.cat:hover { border-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { .b-int .globe { animation: none; } body, .topbar, .card, .opt { transition: none; } }
+@media (max-width: 520px) { .banner { padding: 20px 18px; } .b-int .globe { width: 44px; height: 44px; } }

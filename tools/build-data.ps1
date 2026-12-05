@@ -397,6 +397,11 @@ function Build-Actor([string]$id, [string]$cat) {
     if (-not $img) { return $null }
 
     if ($cat -eq 'uz') {
+        # Faqat taniqli o'zimizning aktyorlar: o'zbekcha Vikipediya maqolasi bor, kamida 2 tilda maqolasi bor,
+        # boshqa davlat (Rossiya, AQSh, Koreya...) fuqarosi emas, tavsifida vafot sanasi yo'q
+        if (-not $d.uzwiki -or [int]$d.sl -lt 2) { return $null }
+        if ($d.country -notmatch 'O.zbek' -or $d.country -match 'Rossiya|Amerika|Koreya|Qozog|Ukraina|Isroil|Germaniya|Turkiya') { return $null }
+        if ($d.descUz -match '—\s*\d{4}-yil') { return $null }
         # "xalq artisti" toifasidan kelganlar O'zbekistonga bog'liq bo'lishi shart
         if ($uzWeak.Contains($id) -and "$($d.country) $($d.descRu) $($d.descEn) $($d.descUz)" -notmatch 'O.zbek|узбек|uzbek') { return $null }
         $uzParts = @(Split-Name $d.nameUz)

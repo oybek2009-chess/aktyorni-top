@@ -75,9 +75,28 @@
     document.querySelectorAll('[data-nav]').forEach((el) => el.classList.toggle('active', el.dataset.nav === name));
   }
 
+  // Har bir bo'limning o'z uslubi: hw — Hollywood, uz — milliy, int — xalqaro
+  function setTheme(t) { document.body.dataset.theme = t; }
+
+  const BANNERS = {
+    hw:  { title: 'Hollywood', sub: 'Shon-shuhrat xiyobonining yulduzlari' },
+    uz:  { title: "O'zbek kinosi", sub: "O'zimizning sevimli aktyorlar" },
+    int: { title: 'Dunyo kinosi', sub: 'Hindiston, Koreya, Yevropa va boshqa mamlakatlar yulduzlari' },
+    mix: { title: 'Aralash', sub: 'Hollywood, o\'zbek va dunyo kinosi bitta o\'yinda' },
+  };
+  const GLOBE = `<svg class="globe" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path d="M6 50h88M12 28h76M12 72h76M50 6v88"/></g></svg>`;
+  function banner(cat, small) {
+    const b = BANNERS[cat];
+    return `<section class="banner b-${cat}${small ? ' small' : ''}">
+      ${cat === 'int' ? GLOBE : ''}
+      <div class="b-text">${cat === 'hw' ? '<div class="stars">★ ★ ★ ★ ★</div>' : ''}<h1>${b.title}</h1>${small ? '' : `<p>${b.sub}</p>`}</div>
+    </section>`;
+  }
+
   // ---------- bosh sahifa ----------
   function home() {
     setNav('home');
+    setTheme('home');
     const total = DATA.hollywood.length + DATA.uz.length + DATA.international.length;
     app.innerHTML = `
       <section class="hero">
@@ -87,7 +106,7 @@
       <h2>Viktorina</h2>
       <div class="cats">
         ${Object.entries(CATS).map(([k, c]) => `
-          <a class="card cat" href="#/quiz/${k}">
+          <a class="card cat cat-${k}" href="#/quiz/${k}">
             <div class="ico">${c.icon}</div>
             <b>${c.title}</b>
             <span>${c.text} · ${pool(k).length} ta</span>
@@ -136,8 +155,12 @@
     quiz.current = a;
     quiz.answered = false;
     quiz.n++;
+    // Aralash o'yinda uslub har savolda aktyorning bo'limiga qarab almashadi
+    const themeCat = quiz.cat === 'mix' ? catOf(a) : quiz.cat;
+    setTheme(themeCat);
     app.innerHTML = `
       <div class="quiz">
+        ${banner(quiz.cat === 'mix' ? themeCat : quiz.cat, true)}
         <div class="quiz-head"><span>${CATS[quiz.cat].icon} ${CATS[quiz.cat].title}</span><span>Savol ${quiz.n}/${ROUND} · Ball: ${quiz.score}</span></div>
         <div class="bar"><i style="width:${((quiz.n - 1) / ROUND) * 100}%"></i></div>
         <img class="photo" src="${esc(a.img)}" alt="Kim bu?" referrerpolicy="no-referrer">
@@ -211,10 +234,10 @@
   function list(cat) {
     setNav('list');
     if (!['hw', 'uz', 'int'].includes(cat)) cat = 'hw';
+    setTheme(cat);
     const people = DATA[CATS[cat].key].slice().sort((a, b) => a.name.localeCompare(b.name));
     app.innerHTML = `
-      <h1>Aktyorlar ro'yxati</h1>
-      <p class="sub">Aktyorni tanlang va u haqida to'liq ma'lumotni o'qing.</p>
+      ${banner(cat)}
       <div class="tabs">${['hw', 'uz', 'int'].map((k) => `<a class="tab ${k === cat ? 'active' : ''}" href="#/list/${k}">${CATS[k].icon} ${CATS[k].title}</a>`).join('')}</div>
       <input class="search" type="search" placeholder="Ism bo'yicha qidirish..." value="${esc(listState.q)}">
       <p class="count"></p>
@@ -251,6 +274,7 @@
   function actorPage(id) {
     setNav('list');
     const a = byId.get(id);
+    if (a) setTheme(catOf(a));
     if (!a) { app.innerHTML = `<p>Topilmadi. <a href="#/list/hw">Ro'yxatga qaytish</a></p>`; return; }
     const langs = ['uz', 'en', 'ru'].filter((l) => a.wiki?.[l]);
     const order = a.cat === 'uz' ? ['uz', 'ru', 'en'] : ['uz', 'en', 'ru'];
