@@ -9,6 +9,7 @@
     mix: { key: null,            title: 'Aralash',           icon: '🎲', text: 'Hammasi bitta viktorinada' },
   };
   const ROUND = 10;
+  const rounds = (cat) => Math.min(ROUND, pool(cat).length);  // bo'limda aktyor kam bo'lsa savollar ham kamroq
   const app = document.getElementById('app');
   const byId = new Map();
   for (const c of ['hw', 'uz', 'int']) for (const a of DATA[CATS[c].key]) byId.set(a.id, a);
@@ -110,7 +111,7 @@
             <div class="ico">${c.icon}</div>
             <b>${c.title}</b>
             <span>${c.text} · ${pool(k).length} ta</span>
-            ${best.get(k) ? `<div class="best">Rekord: ${best.get(k)}/${ROUND}</div>` : ''}
+            ${best.get(k) ? `<div class="best">Rekord: ${best.get(k)}/${rounds(k)}</div>` : ''}
           </a>`).join('')}
       </div>
       <h2>Aktyorlar ro'yxati</h2>
@@ -132,7 +133,9 @@
   function startQuiz(cat) {
     setNav('home');
     if (pool(cat).length < 4) { app.innerHTML = `<p>Bu bo'limda hali yetarli ma'lumot yo'q.</p>`; return; }
-    quiz = { cat, n: 0, score: 0 };
+    quiz = { cat, n: 0, score: 0, total: rounds(cat) };
+    // bitta o'yinda aktyor takrorlanmasligi uchun to'plam yetarli bo'lmasa yangidan aralashtiramiz
+    if (!decks[cat] || decks[cat].length < quiz.total) decks[cat] = shuffle(pool(cat));
     nextQuestion();
   }
 
@@ -142,15 +145,20 @@
     const near = shuffle(same.slice().sort((x, y) => Math.abs(x.sl - a.sl) - Math.abs(y.sl - a.sl)).slice(0, 25));
     const picks = [];
     for (const x of near) { if (picks.length === 3) break; if (!picks.some((p) => p.name === x.name)) picks.push(x); }
+    // bo'limda shu jinsdagilar kam bo'lsa, o'sha bo'limdan boshqalari bilan to'ldiramiz
+    for (const x of shuffle(pool(catOf(a)))) {
+      if (picks.length === 3) break;
+      if (x.id !== a.id && !picks.some((p) => p.id === x.id || p.name === x.name)) picks.push(x);
+    }
     return shuffle([a, ...picks]);
   }
 
   function preload(a) { const img = new Image(); img.referrerPolicy = 'no-referrer'; img.src = a.img; return a; }
 
   function nextQuestion() {
-    if (quiz.n >= ROUND) return finishQuiz();
+    if (quiz.n >= quiz.total) return finishQuiz();
     const a = quiz.upcoming || nextFromDeck(quiz.cat);
-    quiz.upcoming = quiz.n + 1 < ROUND ? preload(nextFromDeck(quiz.cat)) : null;
+    quiz.upcoming = quiz.n + 1 < quiz.total ? preload(nextFromDeck(quiz.cat)) : null;
     const opts = makeOptions(a);
     quiz.current = a;
     quiz.answered = false;
@@ -161,8 +169,8 @@
     app.innerHTML = `
       <div class="quiz">
         ${banner(quiz.cat === 'mix' ? themeCat : quiz.cat, true)}
-        <div class="quiz-head"><span>${CATS[quiz.cat].icon} ${CATS[quiz.cat].title}</span><span>Savol ${quiz.n}/${ROUND} · Ball: ${quiz.score}</span></div>
-        <div class="bar"><i style="width:${((quiz.n - 1) / ROUND) * 100}%"></i></div>
+        <div class="quiz-head"><span>${CATS[quiz.cat].icon} ${CATS[quiz.cat].title}</span><span>Savol ${quiz.n}/${quiz.total} · Ball: ${quiz.score}</span></div>
+        <div class="bar"><i style="width:${((quiz.n - 1) / quiz.total) * 100}%"></i></div>
         <img class="photo" src="${esc(a.img)}" alt="Kim bu?" referrerpolicy="no-referrer">
         <p class="question">Bu kim?</p>
         <div class="options">${opts.map((o, i) => `<button class="opt" data-id="${o.id}"><span class="key">${i + 1}</span>${esc(o.name)}</button>`).join('')}</div>
@@ -195,13 +203,13 @@
       if (b.dataset.id === a.id) b.classList.add('ok');
       else if (b.dataset.id === id) b.classList.add('bad');
     });
-    app.querySelector('.quiz-head span:last-child').textContent = `Savol ${quiz.n}/${ROUND} · Ball: ${quiz.score}`;
-    app.querySelector('.bar i').style.width = `${(quiz.n / ROUND) * 100}%`;
+    app.querySelector('.quiz-head span:last-child').textContent = `Savol ${quiz.n}/${quiz.total} · Ball: ${quiz.score}`;
+    app.querySelector('.bar i').style.width = `${(quiz.n / quiz.total) * 100}%`;
     const after = app.querySelector('#after');
     after.innerHTML = `
       <div class="verdict ${right ? 'ok' : 'bad'}">${right ? '✅ Ha, to\'g\'ri!' : `❌ Noto'g'ri. Bu — ${esc(a.name)}`}</div>
       <div class="card info">${infoHtml(a, true)}</div>
-      <div class="row"><button class="btn" id="next">${quiz.n >= ROUND ? 'Natijani ko\'rish' : 'Keyingi savol →'}</button></div>`;
+      <div class="row"><button class="btn" id="next">${quiz.n >= quiz.total ? 'Natijani ko\'rish' : 'Keyingi savol →'}</button></div>`;
     const next = after.querySelector('#next');
     next.addEventListener('click', nextQuestion);
     next.focus({ preventScroll: true });
@@ -212,14 +220,14 @@
     const { cat, score } = quiz;
     const wasBest = best.get(cat);
     best.set(cat, score);
-    const msg = score === ROUND ? 'Mukammal! Siz haqiqiy kino biluvchisiz! 🏆'
+    const msg = score === quiz.total ? 'Mukammal! Siz haqiqiy kino biluvchisiz! 🏆'
       : score >= 7 ? 'Zo\'r natija! 👏' : score >= 4 ? 'Yomon emas, yana urinib ko\'ring! 💪' : 'Mashq qilish kerak, ro\'yxatni ko\'rib chiqing 📚';
     app.innerHTML = `
       <div class="card result">
         <div>${CATS[cat].icon} ${CATS[cat].title}</div>
-        <div class="big">${score}/${ROUND}</div>
+        <div class="big">${score}/${quiz.total}</div>
         <p>${msg}</p>
-        ${score > wasBest ? '<p><b>🎉 Yangi rekord!</b></p>' : `<p class="muted">Rekord: ${Math.max(wasBest, score)}/${ROUND}</p>`}
+        ${score > wasBest ? '<p><b>🎉 Yangi rekord!</b></p>' : `<p class="muted">Rekord: ${Math.max(wasBest, score)}/${quiz.total}</p>`}
         <div class="row">
           <button class="btn" id="again">Yana o'ynash</button>
           <a class="btn ghost" href="#/">Bosh sahifa</a>

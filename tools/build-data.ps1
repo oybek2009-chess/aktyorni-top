@@ -9,6 +9,9 @@ $utf8 = New-Object System.Text.UTF8Encoding $false
 $ActorOcc = 'wd:Q33999 wd:Q10800557 wd:Q10798782 wd:Q2405480'
 $Target = 240   # saralashda olinadigan nomzodlar (filtrdan keyin $Final qoladi)
 $Final = 120
+# Rasmi yaroqsiz deb qo'lda belgilangan aktyorlar (tools/exclude-photos.txt)
+$ExcludePhotos = @{}
+foreach ($l in [IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'exclude-photos.txt'), [Text.Encoding]::UTF8)) { if ($l -match '^(Q[0-9]+)') { $ExcludePhotos[$Matches[1]] = 1 } }
 $MinBirth = 1960   # faqat zamonaviy aktyorlar: shu yildan keyin tug'ilgan va hayot bo'lganlar
 $MinLastFilm = 2005   # oxirgi filmi shu yildan keyin chiqqan bo'lishi kerak
 $md5 = [System.Security.Cryptography.MD5]::Create()
@@ -390,6 +393,7 @@ function Build-Actor([string]$id, [string]$cat) {
     $d = $details[$id]
     $flags = $occFlags[$id]
     if ($flags -and $flags.adult -eq '1') { return $null }
+    if ($ExcludePhotos.ContainsKey($id)) { return $null }
     if (-not (Test-IsActor $d $cat ($uzWeak.Contains($id)) ($flags -and $flags.act -eq '1'))) { return $null }
     $img = $null
     if ($d.image) { $img = Get-CommonsThumb $d.image }
@@ -421,7 +425,7 @@ function Build-Actor([string]$id, [string]$cat) {
         # bitta so'zli nom faqat taxallus (Vikipediya sarlavhasi ham shunday) bo'lsa qoladi
         if ($parts.Count -lt 2 -and $d.uzwiki -ne $name) { return $null }
     } else {
-        $name = $d.nameEn; if (-not $name) { $name = $d.nameUz }
+        $name = $d.nameEn; if (-not $name) { $name = $d.enwiki }; if (-not $name) { $name = $d.nameUz }
     }
     if (-not $name -or $name -match '^Q\d+$') { return $null }
     $name = ($name -replace '\s*\(.*?\)\s*', ' ').Trim()
