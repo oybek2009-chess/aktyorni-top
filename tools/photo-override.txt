@@ -1,3 +1,30 @@
-# Wikidata ID <TAB> yuzi aniq ko'rinadigan boshqa rasm (Wikimedia Commons)
-Q16283676	https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Otabek_Mahkamov_(11.14.2012).JPG/500px-Otabek_Mahkamov_(11.14.2012).JPG
-Q1395642	https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Yulduz_Usmonova_performing_live_in_Dushanbe,_2017_(cropped).jpg/500px-Yulduz_Usmonova_performing_live_in_Dushanbe,_2017_(cropped).jpg
+# Wikidata ID <TAB> rasm (Commons manzili yoki img/uz/... — Commons rasmidan kesilgan portret) <TAB> muallif <TAB> litsenziya <TAB> Commons fayli
+Q104529544	img/uz/Q104529544.jpg	Rihsitilla Abdullaev	CC BY-SA 4.0	Rihsitilla Abdullaev.jpg
+Q106391270	img/uz/Q106391270.jpg	Samandar Xamroqulov	CC BY-SA 4.0	Samandar Xamraqulov11.jpg
+Q106471353	img/uz/Q106471353.jpg	Muhammad Ali Navruzov	CC BY-SA 4.0	Muhammad Ali Navruzov.jpg
+Q108393603	img/uz/Q108393603.jpg	Diyor Mahkamov	CC BY-SA 4.0	Diyor Mahkamov.jpg
+Q109002682	img/uz/Q109002682.jpg	Мухаммад Али Искандаров	CC BY-SA 4.0	Мухаммад Али Искандаров.jpg
+Q1092624	img/uz/Q1092624.jpg	Nataev	CC BY-SA 3.0	Shahzoda in 2012.jpg
+Q111607532	img/uz/Q111607532.jpg	Fatullayev	CC0	Fatullayev.jpg
+Q112082218	img/uz/Q112082218.jpg	Banda2211	CC BY-SA 4.0	Mo'min Rizo.jpg
+Q116057273	img/uz/Q116057273.jpg	Akmal Nazarov 85	CC BY-SA 4.0	Akmal Nazarov.jpg
+Q117866217	img/uz/Q117866217.jpg	Doniyor Kayumov	CC BY-SA 4.0	Doniyor Kayumov 2023.jpg
+Q12823918	img/uz/Q12823918.jpg	Salazarov	CC BY-SA 4.0	Javohir Zokirov (2018).jpg
+Q128801638	img/uz/Q128801638.jpg	Aysanem Yusupova	CC0	Aysanem Yusupova.jpg
+Q134737183	img/uz/Q134737183.jpg	Ikhtiyor	CC0	Ilmira Rahimjonova.jpg
+Q1395642	img/uz/Q1395642.jpg	Bahodir1232	CC BY-SA 4.0	Yulduz Usmonova 2015 albom.jpg
+Q15065549	img/uz/Q15065549.jpg	Grakovskiy	CC BY-SA 4.0	Vladislav Grakovskiy 7.jpg
+Q16283676	img/uz/Q16283676.jpg	Doniyor Sharipov, Dilbar Rahmonova and others	CC BY-SA 3.0	Otabek Mahkamov (11.14.2012).JPG
+Q171821	img/uz/Q171821.jpg	Дамир Жукенов	CC BY-SA 4.0	Согдиана.jpg
+Q25585065	img/uz/Q25585065.jpg	UKadirov83	CC BY-SA 4.0	Ulugbek Kadirov.jpg
+Q2614900	img/uz/Q2614900.jpg	Nataev	CC BY-SA 3.0	Rayhon Gʻaniyeva in 2012.jpg
+Q31283836	img/uz/Q31283836.jpg	Qareken Balasi	CC BY 4.0	Shohruhxon.png
+Q4248489	img/uz/Q4248489.jpg	Aleksandr Plyushchev	CC BY 2.0	Равшана Куркова.jpg
+Q4285753	img/uz/Q4285753.jpg	Участник:Russianname	CC BY-SA 3.0	ВП Фархад Махмудов.jpg
+Q4312092	img/uz/Q4312092.jpg	Jizzakhlik	CC0	Ozodbek Nazarbekov.jpg
+Q4726987	img/uz/Q4726987.jpg	Sherbek Tupchiboev	CC BY-SA 4.0	Alisher Uzakov (cropped).jpg
+Q56306932	img/uz/Q56306932.jpg	Vanslav	CC BY-SA 4.0	Фаррух Закиров и Акбар Атамухамедов.jpg
+Q60827353	img/uz/Q60827353.jpg	Бабкинъ Михаилъ	CC BY-SA 4.0	Бах Ахмедов.jpg
+Q609143	img/uz/Q609143.jpg	Nataev	CC BY-SA 3.0	Lola Yuldasheva (23.03.2012).jpg
+Q7531995	img/uz/Q7531995.jpg	Konstantin	CC BY-SA 3.0	Sitora Farmonova (1).jpg
+Q7813273	img/uz/Q7813273.jpg	Nataev	CC BY-SA 4.0	Tohir Soqidov.jpg

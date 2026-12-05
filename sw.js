@@ -1,5 +1,5 @@
 // Aktyorni top! — oflayn ishlash uchun service worker
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `shell-${VERSION}`;
 const IMG = 'img-v1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'data/actors.js',

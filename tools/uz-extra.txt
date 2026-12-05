@@ -8,3 +8,7 @@ Q4312092	Ozodbek Nazarbekov - qo'shiqchi, filmlarda rol o'ynagan
 Q106391270	Samandar Hamroqulov - qo'shiqchi va aktyor
 Q717006	Sevinch Mo'minova - qo'shiqchi va aktrisa
 Q117825141	Munisa Rizayeva - qo'shiqchi, filmlarda rol o'ynagan
+Q25585065	Ulug'bek Qodirov - kino aktyori
+Q134737183	f	Ilmira Rahimjonova - teatr va kino aktrisasi
+Q117866217	Doniyor Qayumov - kino aktyori
+Q56306932	Akbar Atamuhamedov - aktyor

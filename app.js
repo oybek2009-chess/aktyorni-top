@@ -464,6 +464,7 @@
       <div class="profile">
         <aside class="card side">
           <img src="${esc(a.img)}" alt="${esc(a.name)}" referrerpolicy="no-referrer" onerror="this.remove()">
+          ${a.credit ? `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.credit.file.replace(/ /g, '_'))}" target="_blank" rel="noopener" title="Wikimedia Commons · cropped">📷 ${esc(a.credit.by)} · ${esc(a.credit.lic)} ✂</a>` : ''}
           <h1>${esc(a.name)}</h1>
           ${a.alt ? `<p class="alt">${esc(a.alt)}</p>` : '<p class="alt"></p>'}
           <dl class="facts">${facts(a).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>

@@ -354,6 +354,8 @@ main.page { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
 .profile { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; }
 .profile .side { padding: 16px; position: sticky; top: 90px; }
 .profile .side img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; margin-bottom: 18px; border-radius: 14px; }
+.profile .side .credit { display: block; margin: -12px 0 16px; font-size: .72rem; color: var(--muted); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile .side .credit:hover { color: var(--purple2); }
 .profile .side h1 { font-size: 1.7rem; line-height: 1.1; margin: 0 0 6px; }
 .profile .side .alt { color: var(--muted); margin: 0 0 18px; font-size: .9rem; }
 .article { padding: 30px 34px; }

@@ -1,6 +1,5 @@
 # Rasmida aktyorning yuzi aniq ko'rinmaydigan (afisha, uzoqdan yoki to'liq bo'y) aktyorlar.
 # Har qatorda: Wikidata ID, keyin izoh. Bu ro'yxatdagilar ilovaga kiritilmaydi.
-Q25585065	Ulugbek Qodirov - uzoqdan, yuzi kichik
 Q5276999	Dilnoza Kubayeva - to'liq bo'y, yuzi kichik
 Q68179713	Feruza Normatova - serial afishasi, rasmda 3 kishi
 Q44077	Jessica Alba - yon tomondan, kichik

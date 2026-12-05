@@ -14,8 +14,13 @@ $ExcludePhotos = @{}
 foreach ($l in [IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'exclude-photos.txt'), [Text.Encoding]::UTF8)) { if ($l -match '^(Q[0-9]+)') { $ExcludePhotos[$Matches[1]] = 1 } }
 # Bir nechta rasmi bor aktyorlar uchun qo'lda tanlangan eng aniq rasm (tools/photo-override.txt: ID <TAB> rasm manzili)
 $PhotoOverride = @{}
+$PhotoCredit = @{}
 $ovFile = Join-Path $PSScriptRoot 'photo-override.txt'
-if (Test-Path $ovFile) { foreach ($l in [IO.File]::ReadAllLines($ovFile, [Text.Encoding]::UTF8)) { if ($l -match '^(Q[0-9]+)\t(https://\S+)') { $PhotoOverride[$Matches[1]] = $Matches[2] } } }
+if (Test-Path $ovFile) { foreach ($l in [IO.File]::ReadAllLines($ovFile, [Text.Encoding]::UTF8)) { if ($l -match '^(Q[0-9]+)\t(https://\S+|img/\S+)') {
+    $PhotoOverride[$Matches[1]] = $Matches[2]
+    # muallif / litsenziya / Commons fayli (CC BY-SA talabiga ko'ra rasm ostida ko'rsatiladi)
+    $p = $l -split "`t"; if ($p.Count -ge 5) { $PhotoCredit[$Matches[1]] = [ordered]@{ by = $p[2]; lic = $p[3]; file = $p[4] } }
+} } }
 $MinBirth = 1960   # faqat zamonaviy aktyorlar: shu yildan keyin tug'ilgan va hayot bo'lganlar
 $MinLastFilm = 2005   # oxirgi filmi shu yildan keyin chiqqan bo'lishi kerak
 $md5 = [System.Security.Cryptography.MD5]::Create()
@@ -264,8 +269,9 @@ if (Test-Path $researchFile) {
 }
 # Qo'lda tanlangan mashhur aktyorlar (uz-extra.txt) — har doim nomzod, aktyor filtridan o'tadi
 $uzForce = New-Object 'System.Collections.Generic.HashSet[string]'
+$uzGender = @{}   # Wikidata'da jinsi yozilmaganlar uchun (uz-extra.txt: ID <TAB> m|f <TAB> izoh)
 $extraFile = Join-Path $PSScriptRoot 'uz-extra.txt'
-if (Test-Path $extraFile) { foreach ($l in Get-Content $extraFile -Encoding UTF8) { if ($l -match '^(Q[0-9]+)') { [void]$uzForce.Add($Matches[1]); [void]$uzSet.Add($Matches[1]); [void]$uzStrong.Add($Matches[1]) } } }
+if (Test-Path $extraFile) { foreach ($l in Get-Content $extraFile -Encoding UTF8) { if ($l -match '^(Q[0-9]+)(\t([mf])\t)?') { if ($Matches[3]) { $uzGender[$Matches[1]] = $Matches[3] }; [void]$uzForce.Add($Matches[1]); [void]$uzSet.Add($Matches[1]); [void]$uzStrong.Add($Matches[1]) } } }
 foreach ($q in $uzStrong) { [void]$uzWeak.Remove($q) }
 foreach ($c in 'Категория:Народные артисты Узбекистана', 'Категория:Заслуженные артисты Узбекистана',
                'Категория:Народные артисты Узбекской ССР', 'Категория:Заслуженные артисты Узбекской ССР') { Add-Category 'ru' $c 0 -Weak }
@@ -480,6 +486,7 @@ function Build-Actor([string]$id, [string]$cat) {
     $name = ($name -replace '\s*\(.*?\)\s*', ' ').Trim()
 
     $gender = switch (QidOf $d.gender) { 'Q6581097' { 'm' } 'Q6581072' { 'f' } default { $null } }
+    if (-not $gender -and $uzGender.ContainsKey($id)) { $gender = $uzGender[$id] }
     if (-not $gender) { return $null }
 
     $films = @($filmsBy[$id])
@@ -509,8 +516,10 @@ function Build-Actor([string]$id, [string]$cat) {
             Select-Object -First 6 | ForEach-Object { Translit $_ })
     }
 
-    if (-not (Test-Image $img)) { return $null }
+    if ($img -match '^img/') { if (-not (Test-Path (Join-Path (Split-Path $PSScriptRoot) $img))) { return $null } }
+    elseif (-not (Test-Image $img)) { return $null }
     $o = [ordered]@{ id = $id; cat = $cat; name = $name; g = $gender; img = $img }
+    if ($PhotoCredit.ContainsKey($id)) { $o.credit = $PhotoCredit[$id] }
     $alt = if ($cat -eq 'uz') { $d.nameRu } else { $null }
     if ($alt -and $alt -ne $name) { $o.alt = $alt }
     $b = DateOnly $d.birth; if ($b) { $o.born = $b; if ([int]$d.bprec -lt 11) { $o.bornY = 1 } }
