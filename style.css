@@ -268,3 +268,21 @@ body[data-theme="int"] .photo { box-shadow: 0 14px 34px rgba(21, 101, 192, .22);
 
 @media (prefers-reduced-motion: reduce) { .b-int .globe { animation: none; } body, .topbar, .card, .opt { transition: none; } }
 @media (max-width: 520px) { .banner { padding: 20px 18px; } .b-int .globe { width: 44px; height: 44px; } }
+
+/* =================== Til tanlash =================== */
+.topbar nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 0; }
+.lang-pick { margin-left: 16px; display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .95rem; }
+.lang-pick select {
+  font: inherit; font-size: .9rem; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; cursor: pointer;
+}
+@media (max-width: 520px) {
+  .topbar { flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+  .lang-pick { margin-left: 12px; }
+}
+@media (max-width: 520px) {
+  .topbar { padding-right: 118px; position: sticky; }
+  .lang-pick { position: absolute; top: 9px; right: 12px; margin: 0; font-size: 0; }
+  .lang-pick select { max-width: 100px; }
+  .lang-pick select { font-size: .85rem; padding: 3px 4px; }
+}

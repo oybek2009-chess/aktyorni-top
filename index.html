@@ -13,13 +13,15 @@
   <header class="topbar">
     <a href="#/" class="logo">🎬 Aktyorni top!</a>
     <nav>
-      <a href="#/" data-nav="home">Bosh sahifa</a>
-      <a href="#/list/hw" data-nav="list">Aktyorlar</a>
+      <a href="#/" data-nav="home" data-i18n="navHome">Bosh sahifa</a>
+      <a href="#/list/hw" data-nav="list" data-i18n="navList">Aktyorlar</a>
+      <label class="lang-pick">🌐 <select id="lang" aria-label="Til"></select></label>
     </nav>
   </header>
   <main id="app"></main>
-  <footer class="foot">Ma'lumotlar va rasmlar: Wikidata, Vikipediya va Wikimedia Commons</footer>
+  <footer class="foot" data-i18n="foot">Ma'lumotlar va rasmlar: Wikidata, Vikipediya va Wikimedia Commons</footer>
   <script src="data/actors.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

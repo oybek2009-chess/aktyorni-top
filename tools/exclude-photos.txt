@@ -13,3 +13,56 @@ Q485557	Rani Mukerji - to'liq bo'y
 Q298551	Tony Jaa - harakatdagi rasm, yuzi kichik
 Q232052	Asia Argento - to'liq bo'y
 Q105062321	Ruslan Mirzayev - to'liq bo'y, yuzi kichik
+# Ochiq kiyimdagi rasmlar (yelka/ko'krak ochiq) - olib tashlandi
+Q80966	Cate Blanchett - ochiq kiyim
+Q1033016	Halle Berry - ochiq kiyim
+Q37628	Mila Kunis - ochiq kiyim
+Q36301	Anne Hathaway - ochiq kiyim
+Q43044	Demi Moore - ochiq kiyim
+Q80069	Megan Fox - ochiq kiyim
+Q83325	Pamela Anderson - ochiq kiyim
+Q125106	Salma Hayek - ochiq kiyim
+Q189489	Zendaya - ochiq kiyim
+Q44063	Reese Witherspoon - ochiq kiyim
+Q485298	Gillian Anderson - ochiq kiyim
+Q481832	Amy Adams - ochiq kiyim
+Q35912	Emmy Rossum - ochiq kiyim
+Q44903	Lindsay Lohan - ochiq kiyim
+Q134077	Rachel Weisz - ochiq kiyim
+Q122020	Hilary Duff - ochiq kiyim
+Q189226	Amanda Seyfried - ochiq kiyim
+Q115541	Dakota Fanning - ochiq kiyim
+Q163263	Eva Longoria - ochiq kiyim
+Q229181	Viola Davis - ochiq kiyim
+Q2315802	Dakota Johnson - ochiq kiyim
+Q39476	Emma Watson - ochiq kiyim
+Q39666	Penélope Cruz - ochiq kiyim
+Q47059	Aishwarya Rai - ochiq kiyim
+Q158957	Priyanka Chopra - ochiq kiyim
+Q47664	Catherine Zeta-Jones - ochiq kiyim
+Q4725343	Alia Bhatt - ochiq kiyim
+Q190386	Rachel McAdams - ochiq kiyim
+Q1924847	Margot Robbie - ochiq kiyim
+Q132616	Naomi Watts - ochiq kiyim
+Q183439	Nina Dobrev - ochiq kiyim
+Q214289	Michelle Yeoh - ochiq kiyim
+Q3840847	Lupita Nyong'o - ochiq kiyim
+Q162753	Sophie Marceau - ochiq kiyim
+Q15055683	Shraddha Kapoor - ochiq kiyim
+Q150903	Gong Li - ochiq kiyim
+Q199884	Anna Paquin - ochiq kiyim
+Q231096	Léa Seydoux - ochiq kiyim
+Q228638	Isla Fisher - ochiq kiyim
+Q2312801	Jacqueline Fernandez - ochiq kiyim
+Q185723	Phoebe Tonkin - ochiq kiyim
+Q236097	Abbie Cornish - ochiq kiyim
+Q232384	Carice van Houten - ochiq kiyim
+Q113552071	Sitora Alimjonova - ochiq kiyim
+Q170606	Eva Mendes - ochiq kiyim yoki uzoqdan
+Q200355	Olivia Wilde - ochiq kiyim yoki uzoqdan
+Q112536	Joey King - ochiq kiyim yoki uzoqdan
+Q228603	Saoirse Ronan - ochiq kiyim yoki uzoqdan
+Q51883189	Daniela Melchior - ochiq kiyim yoki uzoqdan
+Q197471	Zhao Wei - ochiq kiyim yoki uzoqdan
+Q253440	Katie McGrath - ochiq kiyim yoki uzoqdan
+Q231911	Sofia Vergara - ochiq kiyim
