@@ -341,3 +341,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 500; }
   .install-btn span { display: none; }
   .install-btn svg { width: 17px; height: 17px; }
 }
+
+/* ---------- Telegram ichida ---------- */
+.in-tg .install-btn { display: none !important; }
+.in-tg .announce { display: none; }

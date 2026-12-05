@@ -252,6 +252,7 @@
     const a = quiz.current;
     const right = id === a.id;
     if (right) quiz.score++;
+    if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(right ? 'success' : 'error');
     app.querySelectorAll('.opt').forEach((b) => {
       b.disabled = true;
       if (b.dataset.id === a.id) b.classList.add('ok');
@@ -444,10 +445,26 @@
     return kept.join('');
   }
 
+  // ---------- Telegram Mini App ----------
+  const TG = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData ? window.Telegram.WebApp : null;
+  if (TG) {
+    document.documentElement.classList.add('in-tg');
+    TG.ready();
+    TG.expand();
+    try { TG.setHeaderColor('#111111'); TG.setBackgroundColor('#f5f4f2'); } catch (e) {}
+    if (TG.disableVerticalSwipes) TG.disableVerticalSwipes();
+    // orqaga: aktyor sahifasidan ro'yxatga, qolganidan bosh sahifaga
+    TG.BackButton.onClick(() => {
+      if (location.hash.startsWith('#/actor/') && history.length > 1) history.back();
+      else location.hash = '#/';
+    });
+  }
+
   // ---------- marshrutlash ----------
   function route() {
     const [, page, arg] = (location.hash || '#/').split('/');
     app.className = ['quiz', 'list', 'actor'].includes(page) ? 'page' : 'home';
+    if (TG) { if (app.className === 'page') TG.BackButton.show(); else TG.BackButton.hide(); }
     window.scrollTo(0, 0);
     if (page === 'quiz' && CATS[arg]) startQuiz(arg);
     else if (page === 'list') list(arg);
@@ -482,7 +499,7 @@
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
   window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferredPrompt = null; });
-  if (isIOS && !standalone) installBtn.hidden = false;
+  if (isIOS && !standalone && !TG) installBtn.hidden = false;
   installBtn.addEventListener('click', async () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
