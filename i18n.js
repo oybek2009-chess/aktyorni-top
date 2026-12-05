@@ -258,6 +258,51 @@
     },
   };
 
+  // Bosh sahifaning yangi (jurnal uslubidagi) bo'limlari uchun matnlar. "|" — yangi qator.
+  const HOME = {
+    uz: { announce: '{n} aktyor · 10 til · bepul', tag: "Rasmga qarang.|Ismini toping.|Rekord quring.", heroWord: 'KINO', start: "O'yinni boshlash", browse: "Ro'yxatni ko'rish",
+      corner: '{n} aktyor|10 til|2026', play: "O'ynash", mixLabel: 'Aralash rejim', mixTitle: 'Hammasi|birda', mixText: "Hollywood, o'zbek va dunyo kinosi yulduzlari bitta o'yinda.",
+      f1t: '{n} aktyor', f1s: "Hollywood, o'zbek, xalqaro", f2t: '10 til', f2s: 'Interfeys va maqolalar', f3t: 'Vikipediya', f3s: 'Har bir aktyor haqida maqola',
+      f4t: 'Rekordlar', f4s: 'Eng yaxshi natijangiz saqlanadi', bestH: 'Eng mashhurlar', viewAll: 'Hammasi', section: "Bo'lim" },
+    ru: { announce: 'Актёров: {n} · 10 языков · бесплатно', tag: 'Смотрите на фото.|Угадайте имя.|Ставьте рекорды.', heroWord: 'КИНО', start: 'Начать игру', browse: 'Смотреть список',
+      corner: 'Актёров: {n}|10 языков|2026', play: 'Играть', mixLabel: 'Смешанный режим', mixTitle: 'Все|вместе', mixText: 'Звёзды Голливуда, узбекского и мирового кино в одной игре.',
+      f1t: 'Актёров: {n}', f1s: 'Голливуд, Узбекистан, весь мир', f2t: '10 языков', f2s: 'Интерфейс и статьи', f3t: 'Википедия', f3s: 'Статья о каждом актёре',
+      f4t: 'Рекорды', f4s: 'Лучший результат сохраняется', bestH: 'Самые известные', viewAll: 'Все', section: 'Раздел' },
+    en: { announce: '{n} actors · 10 languages · free', tag: 'Look at the photo.|Guess the name.|Set a record.', heroWord: 'FILM', start: 'Start the game', browse: 'Browse the list',
+      corner: '{n} actors|10 languages|2026', play: 'Play', mixLabel: 'Mixed mode', mixTitle: 'All|together', mixText: 'Stars of Hollywood, Uzbek and world cinema in one game.',
+      f1t: '{n} actors', f1s: 'Hollywood, Uzbek, international', f2t: '10 languages', f2s: 'Interface and articles', f3t: 'Wikipedia', f3s: 'An article about every actor',
+      f4t: 'Records', f4s: 'Your best score is saved', bestH: 'Most famous', viewAll: 'View all', section: 'Section' },
+    tr: { announce: '{n} oyuncu · 10 dil · ücretsiz', tag: 'Fotoğrafa bakın.|Adını bulun.|Rekor kırın.', heroWord: 'FİLM', start: 'Oyuna başla', browse: 'Listeye göz at',
+      corner: '{n} oyuncu|10 dil|2026', play: 'Oyna', mixLabel: 'Karışık mod', mixTitle: 'Hepsi|bir arada', mixText: 'Hollywood, Özbek ve dünya sinemasının yıldızları tek oyunda.',
+      f1t: '{n} oyuncu', f1s: 'Hollywood, Özbek, uluslararası', f2t: '10 dil', f2s: 'Arayüz ve makaleler', f3t: 'Vikipedi', f3s: 'Her oyuncu hakkında makale',
+      f4t: 'Rekorlar', f4s: 'En iyi skorunuz kaydedilir', bestH: 'En ünlüler', viewAll: 'Tümü', section: 'Bölüm' },
+    kk: { announce: '{n} актер · 10 тіл · тегін', tag: 'Суретке қараңыз.|Атын табыңыз.|Рекорд орнатыңыз.', heroWord: 'КИНО', start: 'Ойынды бастау', browse: 'Тізімді көру',
+      corner: '{n} актер|10 тіл|2026', play: 'Ойнау', mixLabel: 'Аралас режим', mixTitle: 'Бәрі|бірге', mixText: 'Голливуд, өзбек және әлем киносының жұлдыздары бір ойында.',
+      f1t: '{n} актер', f1s: 'Голливуд, өзбек, халықаралық', f2t: '10 тіл', f2s: 'Интерфейс және мақалалар', f3t: 'Уикипедия', f3s: 'Әр актер туралы мақала',
+      f4t: 'Рекордтар', f4s: 'Ең жақсы нәтижеңіз сақталады', bestH: 'Ең танымалдар', viewAll: 'Барлығы', section: 'Бөлім' },
+    ky: { announce: '{n} актёр · 10 тил · акысыз', tag: 'Сүрөткө караңыз.|Атын табыңыз.|Рекорд коюңуз.', heroWord: 'КИНО', start: 'Оюнду баштоо', browse: 'Тизмени көрүү',
+      corner: '{n} актёр|10 тил|2026', play: 'Ойноо', mixLabel: 'Аралаш режим', mixTitle: 'Баары|бирге', mixText: 'Голливуд, өзбек жана дүйнө киносунун жылдыздары бир оюнда.',
+      f1t: '{n} актёр', f1s: 'Голливуд, өзбек, эл аралык', f2t: '10 тил', f2s: 'Интерфейс жана макалалар', f3t: 'Википедия', f3s: 'Ар бир актёр тууралуу макала',
+      f4t: 'Рекорддор', f4s: 'Эң жакшы жыйынтыгыңыз сакталат', bestH: 'Эң белгилүүлөр', viewAll: 'Баары', section: 'Бөлүм' },
+    tg: { announce: '{n} ҳунарпеша · 10 забон · ройгон', tag: 'Ба акс нигаред.|Номашро ёбед.|Рекорд гузоред.', heroWord: 'КИНО', start: 'Оғози бозӣ', browse: 'Дидани рӯйхат',
+      corner: '{n} ҳунарпеша|10 забон|2026', play: 'Бозӣ', mixLabel: 'Ҳолати омехта', mixTitle: 'Ҳама|якҷо', mixText: 'Ситораҳои Ҳолливуд, синамои ӯзбек ва ҷаҳон дар як бозӣ.',
+      f1t: '{n} ҳунарпеша', f1s: 'Ҳолливуд, ӯзбек, байналмилалӣ', f2t: '10 забон', f2s: 'Интерфейс ва мақолаҳо', f3t: 'Википедия', f3s: 'Мақола дар бораи ҳар ҳунарпеша',
+      f4t: 'Рекордҳо', f4s: 'Натиҷаи беҳтарини шумо нигоҳ дошта мешавад', bestH: 'Машҳуртаринҳо', viewAll: 'Ҳама', section: 'Бахш' },
+    de: { announce: '{n} Stars · 10 Sprachen · kostenlos', tag: 'Schau dir das Foto an.|Errate den Namen.|Stell einen Rekord auf.', heroWord: 'KINO', start: 'Spiel starten', browse: 'Liste ansehen',
+      corner: '{n} Stars|10 Sprachen|2026', play: 'Spielen', mixLabel: 'Gemischter Modus', mixTitle: 'Alles|in einem', mixText: 'Stars aus Hollywood, Usbekistan und der ganzen Welt in einem Spiel.',
+      f1t: '{n} Stars', f1s: 'Hollywood, Usbekistan, international', f2t: '10 Sprachen', f2s: 'Oberfläche und Artikel', f3t: 'Wikipedia', f3s: 'Ein Artikel zu jedem Star',
+      f4t: 'Rekorde', f4s: 'Dein bestes Ergebnis wird gespeichert', bestH: 'Die Bekanntesten', viewAll: 'Alle ansehen', section: 'Bereich' },
+    fr: { announce: '{n} acteurs · 10 langues · gratuit', tag: 'Regardez la photo.|Trouvez le nom.|Battez votre record.', heroWord: 'CINÉ', start: 'Commencer le jeu', browse: 'Voir la liste',
+      corner: '{n} acteurs|10 langues|2026', play: 'Jouer', mixLabel: 'Mode mélangé', mixTitle: 'Tout|ensemble', mixText: 'Les stars d’Hollywood, du cinéma ouzbek et du monde entier dans un seul jeu.',
+      f1t: '{n} acteurs', f1s: 'Hollywood, Ouzbékistan, international', f2t: '10 langues', f2s: 'Interface et articles', f3t: 'Wikipédia', f3s: 'Un article sur chaque acteur',
+      f4t: 'Records', f4s: 'Votre meilleur score est enregistré', bestH: 'Les plus célèbres', viewAll: 'Tout voir', section: 'Section' },
+    es: { announce: '{n} actores · 10 idiomas · gratis', tag: 'Mira la foto.|Adivina el nombre.|Bate tu récord.', heroWord: 'CINE', start: 'Empezar el juego', browse: 'Ver la lista',
+      corner: '{n} actores|10 idiomas|2026', play: 'Jugar', mixLabel: 'Modo mezclado', mixTitle: 'Todo|junto', mixText: 'Estrellas de Hollywood, del cine uzbeko y del mundo en un solo juego.',
+      f1t: '{n} actores', f1s: 'Hollywood, Uzbekistán, internacional', f2t: '10 idiomas', f2s: 'Interfaz y artículos', f3t: 'Wikipedia', f3s: 'Un artículo sobre cada actor',
+      f4t: 'Récords', f4s: 'Se guarda tu mejor resultado', bestH: 'Los más famosos', viewAll: 'Ver todo', section: 'Sección' },
+  };
+  for (const c of Object.keys(HOME)) Object.assign(L[c], HOME[c]);
+
   const CODES = Object.keys(L);
   const saved = localStorage.getItem('lang');
   let cur = CODES.includes(saved) ? saved : 'uz';

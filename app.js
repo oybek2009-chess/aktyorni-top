@@ -81,40 +81,96 @@
   // Har bir bo'limning o'z uslubi: hw — Hollywood, uz — milliy, int — xalqaro
   function setTheme(t) { document.body.dataset.theme = t; }
 
-  const GLOBE = `<svg class="globe" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path d="M6 50h88M12 28h76M12 72h76M50 6v88"/></g></svg>`;
+  // Bo'lim sarlavhasi: jurnal uslubidagi katta yozuv
   function banner(cat, small) {
     const [title, sub] = t('ban_' + cat);
     return `<section class="banner b-${cat}${small ? ' small' : ''}">
-      ${cat === 'int' ? GLOBE : ''}
-      <div class="b-text">${cat === 'hw' ? '<div class="stars">★ ★ ★ ★ ★</div>' : ''}<h1>${title}</h1>${small ? '' : `<p>${sub}</p>`}</div>
+      ${small ? '' : `<p class="caps">${t('section')}</p>`}
+      <h1>${title}</h1>${small ? '' : `<p class="b-sub">${sub}</p>`}
     </section>`;
   }
+
+  const lines = (s) => s.split('|').map(esc).join('<br>');
+  const total = () => DATA.hollywood.length + DATA.uz.length + DATA.international.length;
+  const ARROW = '<span class="arr" aria-hidden="true">→</span>';
+  // Bosh sahifa suratlari: fonda kino yozuvi bilan chiroyli ko'rinadiganlar
+  const HERO_IDS = ['Q38111', 'Q35332', 'Q37079', 'Q40096'];
+  const MIX_IDS = ['Q4726987', 'Q1092624', 'Q12823918'];
+  const pickFrom = (ids, fallback) => {
+    const have = ids.map((id) => byId.get(id)).filter(Boolean);
+    return have.length ? have[Math.floor(Math.random() * have.length)] : fallback;
+  };
+  const ICONS = {
+    people: '<svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="4.5"/><path d="M4 26c0-4.4 3.6-8 8-8s8 3.6 8 8"/><circle cx="23" cy="12" r="3.5"/><path d="M21 18.4c.6-.2 1.3-.4 2-.4 3.3 0 6 2.7 6 6"/></svg>',
+    globe: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3 3.2 4.6 6.9 4.6 11S19 24 16 27c-3-3.2-4.6-6.9-4.6-11S13 8.2 16 5z"/></svg>',
+    book: '<svg viewBox="0 0 32 32"><path d="M6 6h8a3 3 0 0 1 3 3v17a3 3 0 0 0-3-3H6zM26 6h-6a3 3 0 0 0-3 3v17a3 3 0 0 1 3-3h6z"/></svg>',
+    trophy: '<svg viewBox="0 0 32 32"><path d="M10 5h12v6a6 6 0 0 1-12 0zM10 8H5v2a5 5 0 0 0 5 5M22 8h5v2a5 5 0 0 1-5 5M16 17v5M11 27h10M13 22h6v5h-6z"/></svg>',
+  };
 
   // ---------- bosh sahifa ----------
   function home() {
     setNav('home');
     setTheme('home');
-    const total = DATA.hollywood.length + DATA.uz.length + DATA.international.length;
+    const n = total();
+    const hero = pickFrom(HERO_IDS, DATA.hollywood[0]);
+    const mix = pickFrom(MIX_IDS, DATA.uz[0]);
+    const all = [...DATA.hollywood, ...DATA.uz, ...DATA.international];
+    const famous = shuffle(all.slice().sort((a, b) => b.sl - a.sl).slice(0, 24)).slice(0, 8);
+    const topOf = (k) => DATA[CATS[k].key].slice().sort((a, b) => b.sl - a.sl)[0];
     app.innerHTML = `
-      <section class="hero">
-        <h1>Aktyorni top! 🎬</h1>
-        <p class="sub">${t('hero', { n: ROUND })}</p>
+      <section class="h-hero">
+        <p class="h-tag caps">${lines(t('tag'))}</p>
+        <h1 class="h-word" aria-label="Aktyorni top">${esc(t('heroWord'))}</h1>
+        <p class="h-word ghost" aria-hidden="true">${esc(t('heroWord'))}</p>
+        ${hero ? `<img class="h-img" src="${esc(hero.img)}" alt="" referrerpolicy="no-referrer">` : ''}
+        <div class="h-cta">
+          <a class="btn" href="#/quiz/mix">${t('start')}</a>
+          <a class="link" href="#/list/hw">${t('browse')}</a>
+        </div>
+        <p class="h-corner caps">${lines(t('corner', { n }))}</p>
       </section>
-      <h2>${t('quizH')}</h2>
-      <div class="cats">
-        ${Object.entries(CATS).map(([k, c]) => `
-          <a class="card cat cat-${k}" href="#/quiz/${k}">
-            <div class="ico">${c.icon}</div>
-            <b>${c.title}</b>
-            <span>${c.text} · ${t('count', { n: pool(k).length })}</span>
-            ${best.get(k) ? `<div class="best">${t('record')}: ${best.get(k)}/${rounds(k)}</div>` : ''}
-          </a>`).join('')}
-      </div>
-      <h2>${t('listH')}</h2>
-      <div class="cats">
-        <a class="card cat" href="#/list/hw"><div class="ico">📚</div><b>${t('encyc')}</b>
-          <span>${t('encycSub', { n: total })}</span></a>
-      </div>`;
+
+      <section class="h-cats">
+        ${['hw', 'uz', 'int'].map((k) => {
+          const top = topOf(k);
+          return `<a class="h-cat" href="#/quiz/${k}">
+            ${top ? `<img src="${esc(top.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+            <div>
+              <h3>${CATS[k].title}</h3>
+              <p>${CATS[k].text}</p>
+              <span class="more">${t('play')} ${ARROW}</span>
+              ${best.get(k) ? `<span class="best">${t('record')} ${best.get(k)}/${rounds(k)}</span>` : ''}
+            </div>
+          </a>`;
+        }).join('')}
+      </section>
+
+      <section class="h-mix">
+        <div class="h-mix-text">
+          <p class="caps">${t('mixLabel')}</p>
+          <h2>${lines(t('mixTitle'))}</h2>
+          <p>${esc(t('mixText'))}</p>
+          <a class="btn" href="#/quiz/mix">${t('start')}</a>
+          ${best.get('mix') ? `<p class="best caps">${t('record')} ${best.get('mix')}/${rounds('mix')}</p>` : ''}
+        </div>
+        ${mix ? `<img src="${esc(mix.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+      </section>
+
+      <section class="h-feats">
+        ${[['people', 'f1t', 'f1s'], ['globe', 'f2t', 'f2s'], ['book', 'f3t', 'f3s'], ['trophy', 'f4t', 'f4s']].map(([ic, a, b]) => `
+          <div class="feat">${ICONS[ic]}<div><b>${t(a, { n })}</b><span>${t(b)}</span></div></div>`).join('')}
+      </section>
+
+      <section class="h-best">
+        <div class="h-best-head"><h2>${t('bestH')}</h2><a class="link" href="#/list/hw">${t('viewAll')}</a></div>
+        <div class="h-grid">
+          ${famous.map((a) => `
+            <a class="h-card" href="#/actor/${a.id}">
+              <div class="pic"><img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
+              <b>${esc(a.name)}</b><small>${CATS[catOf(a)].title}</small>
+            </a>`).join('')}
+        </div>
+      </section>`;
   }
 
   // ---------- viktorina ----------
@@ -167,7 +223,7 @@
     app.innerHTML = `
       <div class="quiz">
         ${banner(quiz.cat === 'mix' ? themeCat : quiz.cat, true)}
-        <div class="quiz-head"><span>${CATS[quiz.cat].icon} ${CATS[quiz.cat].title}</span><span>${qHead()}</span></div>
+        <div class="quiz-head"><span>${CATS[quiz.cat].title}</span><span>${qHead()}</span></div>
         <div class="bar"><i style="width:${((quiz.n - 1) / quiz.total) * 100}%"></i></div>
         <img class="photo" src="${esc(a.img)}" alt="${t('question')}" referrerpolicy="no-referrer">
         <p class="question">${t('question')}</p>
@@ -222,7 +278,7 @@
     const msg = t(score === quiz.total ? 'perfect' : ratio >= 0.7 ? 'good' : ratio >= 0.4 ? 'ok' : 'practice');
     app.innerHTML = `
       <div class="card result">
-        <div>${CATS[cat].icon} ${CATS[cat].title}</div>
+        <div>${CATS[cat].title}</div>
         <div class="big">${score}/${quiz.total}</div>
         <p>${msg}</p>
         ${score > wasBest ? `<p><b>${t('newRecord')}</b></p>` : `<p class="muted">${t('record')}: ${Math.max(wasBest, score)}/${quiz.total}</p>`}
@@ -244,7 +300,7 @@
     const people = DATA[CATS[cat].key].slice().sort((a, b) => a.name.localeCompare(b.name));
     app.innerHTML = `
       ${banner(cat)}
-      <div class="tabs">${['hw', 'uz', 'int'].map((k) => `<a class="tab ${k === cat ? 'active' : ''}" href="#/list/${k}">${CATS[k].icon} ${CATS[k].title}</a>`).join('')}</div>
+      <div class="tabs">${['hw', 'uz', 'int'].map((k) => `<a class="tab ${k === cat ? 'active' : ''}" href="#/list/${k}">${CATS[k].title}</a>`).join('')}</div>
       <input class="search" type="search" placeholder="${t('search')}" value="${esc(listState.q)}">
       <p class="count"></p>
       <div class="grid"></div>`;
@@ -391,6 +447,8 @@
   // ---------- marshrutlash ----------
   function route() {
     const [, page, arg] = (location.hash || '#/').split('/');
+    app.className = ['quiz', 'list', 'actor'].includes(page) ? 'page' : 'home';
+    window.scrollTo(0, 0);
     if (page === 'quiz' && CATS[arg]) startQuiz(arg);
     else if (page === 'list') list(arg);
     else if (page === 'actor' && arg) actorPage(arg);
@@ -403,6 +461,8 @@
   function applyStatic() {
     document.documentElement.lang = window.I18N.lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-cat]').forEach((el) => { el.textContent = CATS[el.dataset.i18nCat].title; });
+    document.getElementById('announce').textContent = t('announce', { n: total() });
     langSel.setAttribute('aria-label', t('lang'));
   }
   langSel.innerHTML = window.I18N.codes.map((c) => `<option value="${c}">${window.I18N.native(c)}</option>`).join('');

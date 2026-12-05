@@ -1,0 +1,10 @@
+# Filmlarda rol o'ynagan mashhur o'zbek aktyorlari va qo'shiqchi-aktyorlar (Wikidata ID). Rasmi Wikimedia Commons'da bor.
+Q1092624	Shahzoda - "Sevgi", "Yor-yor" filmlari
+Q1395642	Yulduz Usmonova - qo'shiqchi va kino aktrisasi
+Q609143	Lola Yuldasheva - qo'shiqchi va aktrisa
+Q4248489	Ravshana Kurkova - Toshkentda tug'ilgan aktrisa
+Q2421799	Natasha Alam - Toshkentda tug'ilgan aktrisa
+Q4312092	Ozodbek Nazarbekov - qo'shiqchi, filmlarda rol o'ynagan
+Q106391270	Samandar Hamroqulov - qo'shiqchi va aktyor
+Q717006	Sevinch Mo'minova - qo'shiqchi va aktrisa
+Q117825141	Munisa Rizayeva - qo'shiqchi, filmlarda rol o'ynagan

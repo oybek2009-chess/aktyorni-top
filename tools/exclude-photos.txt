@@ -66,3 +66,6 @@ Q51883189	Daniela Melchior - ochiq kiyim yoki uzoqdan
 Q197471	Zhao Wei - ochiq kiyim yoki uzoqdan
 Q253440	Katie McGrath - ochiq kiyim yoki uzoqdan
 Q231911	Sofia Vergara - ochiq kiyim
+Q2421799	Natasha Alam - ochiq kiyim
+Q717006	Sevinch Mo'minova - uzoqdan
+Q117825141	Munisa Rizayeva - sahnada, yuzi mikrofon bilan yopilgan

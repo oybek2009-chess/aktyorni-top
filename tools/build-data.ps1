@@ -262,6 +262,10 @@ if (Test-Path $researchFile) {
     }
     Write-Host "  o'rganilgan ro'yxatdan topildi: $found"
 }
+# Qo'lda tanlangan mashhur aktyorlar (uz-extra.txt) — har doim nomzod, aktyor filtridan o'tadi
+$uzForce = New-Object 'System.Collections.Generic.HashSet[string]'
+$extraFile = Join-Path $PSScriptRoot 'uz-extra.txt'
+if (Test-Path $extraFile) { foreach ($l in Get-Content $extraFile -Encoding UTF8) { if ($l -match '^(Q[0-9]+)') { [void]$uzForce.Add($Matches[1]); [void]$uzSet.Add($Matches[1]); [void]$uzStrong.Add($Matches[1]) } } }
 foreach ($q in $uzStrong) { [void]$uzWeak.Remove($q) }
 foreach ($c in 'Категория:Народные артисты Узбекистана', 'Категория:Заслуженные артисты Узбекистана',
                'Категория:Народные артисты Узбекской ССР', 'Категория:Заслуженные артисты Узбекской ССР') { Add-Category 'ru' $c 0 -Weak }
@@ -432,7 +436,7 @@ function Build-Actor([string]$id, [string]$cat) {
     if ($flags -and $flags.adult -eq '1') { return $null }
     if ($ExcludePhotos.ContainsKey($id)) { return $null }
     # O'zbek filmlarida rol o'ynagan (yoki o'rganilgan ro'yxatdagi) qo'shiqchi-aktyorlar ham qabul qilinadi, sportchilar emas
-    $strongUz = ($cat -eq 'uz' -and $uzStrong.Contains($id) -and "$($d.descRu) $($d.descEn)" -notmatch 'бодибилд|спортсмен|bodybuild|athlete|продюсер|режиссёр|director')
+    $strongUz = ($cat -eq 'uz' -and $uzForce.Contains($id)) -or ($cat -eq 'uz' -and $uzStrong.Contains($id) -and "$($d.descRu) $($d.descEn)" -notmatch 'бодибилд|спортсмен|bodybuild|athlete|продюсер|режиссёр|director')
     if (-not $strongUz -and -not (Test-IsActor $d $cat ($uzWeak.Contains($id)) ($flags -and $flags.act -eq '1'))) { return $null }
     $img = $null
     $commons = @("$($d.image)" -split '\|' | Where-Object { $_ } | Sort-Object)
@@ -486,7 +490,7 @@ function Build-Actor([string]$id, [string]$cat) {
     $lastFilm = $null; if ($years.Count) { $lastFilm = ($years | Measure-Object -Maximum).Maximum }
     if ($d.birth -match '^(\d{4})') { if ([int]$Matches[1] -lt $MinBirth) { return $null } }
     elseif (-not $lastFilm -or $lastFilm -lt $MinLastFilm) { return $null }
-    if ($lastFilm -and $lastFilm -lt $MinLastFilm) { return $null }
+    if ($lastFilm -and $lastFilm -lt $MinLastFilm -and -not $uzForce.Contains($id)) { return $null }
     $start = $null
     if ($d.start -match '^(\d{4})') { $start = [int]$Matches[1] }
     if ($firstFilm -and (-not $start -or $firstFilm -lt $start)) { $start = $firstFilm }

@@ -1,2 +1,3 @@
 # Wikidata ID <TAB> yuzi aniq ko'rinadigan boshqa rasm (Wikimedia Commons)
 Q16283676	https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Otabek_Mahkamov_(11.14.2012).JPG/500px-Otabek_Mahkamov_(11.14.2012).JPG
+Q1395642	https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Yulduz_Usmonova_performing_live_in_Dushanbe,_2017_(cropped).jpg/500px-Yulduz_Usmonova_performing_live_in_Dushanbe,_2017_(cropped).jpg
