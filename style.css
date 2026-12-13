@@ -105,6 +105,16 @@ main.page { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
 .foot { text-align: center; padding: 40px var(--pad) 34px; border-top: 1px solid var(--line2); background: rgba(0, 0, 0, .35); }
 .foot .logo { font-size: 1.2rem; justify-content: center; }
 .foot p { margin: 14px 0 0; font-size: .72rem; color: var(--muted); letter-spacing: .06em; }
+.foot-contact { margin: 26px auto 6px; max-width: 720px; }
+.foot-contact h4 { margin: 0; font-family: var(--head); font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; color: var(--purple2); }
+.foot .foot-sub { margin: 6px 0 14px; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.foot-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(139, 44, 255, .45); background: rgba(139, 44, 255, .12); color: #fff; text-decoration: none; font-size: .88rem; font-weight: 600; transition: background .2s, border-color .2s, transform .2s; }
+.foot-links a:hover { background: rgba(139, 44, 255, .28); border-color: var(--purple2); transform: translateY(-1px); }
+.foot-links svg { width: 16px; height: 16px; fill: var(--purple2); flex: none; }
+.foot .foot-copy { margin-top: 22px; font-size: .8rem; color: #d9cdf5; letter-spacing: .04em; }
+.foot .foot-note { max-width: 640px; margin: 8px auto 0; font-size: .68rem; line-height: 1.5; opacity: .8; }
+@media (max-width: 520px) { .foot-links { flex-direction: column; align-items: stretch; } .foot-links a { justify-content: center; } }
 
 /* =====================================================================
    Muqova (16:9) — o'lchamlar muqova kengligiga nisbatan (cqw)

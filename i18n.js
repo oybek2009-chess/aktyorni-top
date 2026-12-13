@@ -321,6 +321,24 @@
     Object.assign(L[c], { c1, c2, c3, c4, c4tg, cvSub });
   }
 
+  // Pastki qism: aloqa va mualliflik huquqi
+  const FOOT = {
+    uz: ['Aloqa', 'Barcha huquqlar himoyalangan.', "Aktyorlar rasmlari o'z mualliflariga tegishli va erkin litsenziyalar (CC BY, CC BY-SA, CC0) asosida ishlatiladi — muallif har bir aktyor sahifasida ko'rsatilgan.", "Taklif va hamkorlik uchun yozing"],
+    ru: ['Контакты', 'Все права защищены.', 'Фотографии актёров принадлежат их авторам и используются по свободным лицензиям (CC BY, CC BY-SA, CC0) — автор указан на странице каждого актёра.', 'Пишите по вопросам и предложениям'],
+    en: ['Contact', 'All rights reserved.', "Actor photos belong to their authors and are used under free licenses (CC BY, CC BY-SA, CC0) — the author is credited on each actor's page.", 'Write for feedback and partnerships'],
+    tr: ['İletişim', 'Tüm hakları saklıdır.', 'Oyuncu fotoğrafları sahiplerine aittir ve özgür lisanslarla (CC BY, CC BY-SA, CC0) kullanılır — yazar her oyuncunun sayfasında belirtilir.', 'Öneri ve iş birliği için yazın'],
+    kk: ['Байланыс', 'Барлық құқықтар қорғалған.', 'Актерлердің суреттері авторларына тиесілі және еркін лицензиялармен (CC BY, CC BY-SA, CC0) қолданылады — автор әр актер бетінде көрсетілген.', 'Ұсыныс пен ынтымақтастық үшін жазыңыз'],
+    ky: ['Байланыш', 'Бардык укуктар корголгон.', 'Актёрлордун сүрөттөрү авторлоруна таандык жана эркин лицензиялар (CC BY, CC BY-SA, CC0) менен колдонулат — автор ар бир актёрдун барагында көрсөтүлгөн.', 'Сунуш жана кызматташтык үчүн жазыңыз'],
+    tg: ['Тамос', 'Ҳамаи ҳуқуқҳо ҳифз шудаанд.', 'Аксҳои ҳунарпешаҳо ба муаллифонашон тааллуқ доранд ва бо иҷозатномаҳои озод (CC BY, CC BY-SA, CC0) истифода мешаванд — муаллиф дар саҳифаи ҳар ҳунарпеша нишон дода шудааст.', 'Барои пешниҳод ва ҳамкорӣ нависед'],
+    de: ['Kontakt', 'Alle Rechte vorbehalten.', 'Die Fotos gehören ihren Urhebern und werden unter freien Lizenzen (CC BY, CC BY-SA, CC0) genutzt — der Urheber steht auf der Seite jedes Schauspielers.', 'Schreib uns für Feedback und Kooperationen'],
+    fr: ['Contact', 'Tous droits réservés.', "Les photos appartiennent à leurs auteurs et sont utilisées sous licences libres (CC BY, CC BY-SA, CC0) — l'auteur est cité sur la page de chaque acteur.", 'Écrivez-nous pour vos idées et partenariats'],
+    es: ['Contacto', 'Todos los derechos reservados.', 'Las fotos pertenecen a sus autores y se usan con licencias libres (CC BY, CC BY-SA, CC0); el autor aparece en la página de cada actor.', 'Escríbenos para sugerencias y colaboraciones'],
+  };
+  for (const c of Object.keys(FOOT)) {
+    const [fContact, fRights, fPhotos, fWrite] = FOOT[c];
+    Object.assign(L[c], { fContact, fRights, fPhotos, fWrite });
+  }
+
   const CODES = Object.keys(L);
   const saved = localStorage.getItem('lang');
   let cur = CODES.includes(saved) ? saved : 'uz';

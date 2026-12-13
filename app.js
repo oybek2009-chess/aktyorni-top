@@ -224,6 +224,12 @@
     const a = e.target.closest('.cv-bot');
     if (a && TG && TG.openTelegramLink) { e.preventDefault(); TG.openTelegramLink(a.href); }
   });
+  // Pastki qismdagi aloqa havolalari: Telegram ichida t.me ni Telegram, boshqalarini tashqi brauzer ochadi
+  document.querySelector('.foot-links')?.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a || !TG) return;
+    if (a.href.startsWith('https://t.me/') && TG.openTelegramLink) { e.preventDefault(); TG.openTelegramLink(a.href); }
+  });
 
   // ---------- bosh sahifa ----------
   function home() {
